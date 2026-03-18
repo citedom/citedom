@@ -14,32 +14,12 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
+from geo_optimizer.analyzer import ContentAnalysis
 from geo_optimizer.config import get_config
 from geo_optimizer.llm import LLMClient
 from geo_optimizer.prompts import load_prompt
 
 logger = logging.getLogger(__name__)
-
-
-class ContentAnalysis(BaseModel):
-    """Analysis results for a single page, consumed by the report generator."""
-
-    url: str
-    title: str = ""
-    # Scores are normalized 0.0 - 1.0 unless noted otherwise.
-    citation_density: float = 0.0
-    statistical_evidence: float = 0.0
-    structured_data: float = 0.0
-    semantic_html: float = 0.0
-    metadata_freshness: float = 0.0
-    readability: float = 0.0
-    expertise_signals: float = 0.0
-    multimedia_integration: float = 0.0
-    uniqueness: float = 0.0
-    # GEO-16 pillar scores keyed by pillar name
-    geo16_pillars: dict[str, float] = Field(default_factory=dict)
-    # Free-form notes from LLM analysis
-    notes: str = ""
 
 
 class GEOReport(BaseModel):
@@ -53,12 +33,13 @@ class GEOReport(BaseModel):
     geo16_score: float = 0.0
     geo16_pillar_count: int = 0
     geo16_details: dict[str, Any] = Field(default_factory=dict)
-    content_strategy_scores: dict[str, float] = Field(default_factory=dict)
     strengths: list[str] = Field(default_factory=list)
     weaknesses: list[str] = Field(default_factory=list)
     recommendations: list[dict] = Field(default_factory=list)
     competitor_insights: list[dict] = Field(default_factory=list)
     pages_analyzed: int = 0
+    site_type: str = "unknown"
+    site_type_recommendations: list[str] = Field(default_factory=list)
 
 
 # ---------------------------------------------------------------------------
@@ -214,7 +195,7 @@ class ReportGenerator:
         """Aggregate page analyses into a single GEOReport.
 
         Args:
-            analyses: Per-page analysis results.
+            analyses: Per-page analysis results from GEOAnalyzer.
 
         Returns:
             A fully populated GEOReport.
@@ -225,21 +206,34 @@ class ReportGenerator:
         url = analyses[0].url
         domain = urlparse(url).netloc
 
-        content_scores = self._aggregate_content_scores(analyses)
+        # Aggregate GEO-16 scores across pages
         geo16_details = self._aggregate_geo16(analyses)
         geo16_score = self._mean(list(geo16_details.values())) if geo16_details else 0.0
-        ai_visibility = self._compute_visibility_score(content_scores, geo16_score)
 
-        strengths = self._identify_strengths(content_scores)
-        weaknesses = self._identify_weaknesses(content_scores)
-        recommendations = self._build_recommendations(content_scores)
+        # Use average AI visibility score from analyses
+        ai_visibility = self._mean([a.ai_visibility_score for a in analyses])
+
+        # Identify strengths/weaknesses from GEO-16 pillars
+        strengths = self._identify_strengths(geo16_details)
+        weaknesses = self._identify_weaknesses(geo16_details)
+        recommendations = self._build_recommendations(geo16_details)
+
+        # Detect site type and get tailored recommendations
+        site_type = self._detect_site_type(analyses)
+        site_recommendations = self._get_site_type_recommendations(site_type, geo16_details)
+
+        # Aggregate SWOT from analyses
+        all_strengths = list(set(s for a in analyses for s in a.strengths))
+        all_weaknesses = list(set(w for a in analyses for w in a.weaknesses))
 
         executive_summary = await self._generate_executive_summary(
             domain=domain,
             ai_visibility=ai_visibility,
-            strengths=strengths,
-            weaknesses=weaknesses,
+            strengths=all_strengths[:5],  # Limit to top 5
+            weaknesses=all_weaknesses[:5],
             pages_analyzed=len(analyses),
+            geo16_details=geo16_details,
+            site_type=site_type,
         )
 
         return GEOReport(
@@ -251,11 +245,12 @@ class ReportGenerator:
             geo16_score=round(geo16_score, 3),
             geo16_pillar_count=len(geo16_details),
             geo16_details=geo16_details,
-            content_strategy_scores=content_scores,
-            strengths=strengths,
-            weaknesses=weaknesses,
+            strengths=all_strengths[:5],
+            weaknesses=all_weaknesses[:5],
             recommendations=recommendations,
             pages_analyzed=len(analyses),
+            site_type=site_type,
+            site_type_recommendations=site_recommendations,
         )
 
     # ------------------------------------------------------------------
@@ -300,17 +295,6 @@ class ReportGenerator:
             _a("|--------|-------|")
             for pillar, score in sorted(report.geo16_details.items()):
                 _a(f"| {pillar} | {score:.2f} |")
-            _a("")
-
-        # Content Strategy Analysis
-        if report.content_strategy_scores:
-            _a("## Content Strategy Analysis")
-            _a("")
-            _a("| Metric | Score |")
-            _a("|--------|-------|")
-            for metric, score in sorted(report.content_strategy_scores.items()):
-                label = metric.replace("_", " ").title()
-                _a(f"| {label} | {score:.2f} |")
             _a("")
 
         # Strengths & Weaknesses
@@ -430,16 +414,18 @@ class ReportGenerator:
                 table.add_row(pillar, f"[{c}]{score:.2f}[/{c}]")
             console.print(table)
 
-        # Content strategy table
-        if report.content_strategy_scores:
-            table = Table(title="Content Strategy Scores", show_lines=True)
-            table.add_column("Metric", style="bold")
-            table.add_column("Score", justify="right")
-            for metric, score in sorted(report.content_strategy_scores.items()):
-                label = metric.replace("_", " ").title()
-                c = _score_color(score)
-                table.add_row(label, f"[{c}]{score:.2f}[/{c}]")
-            console.print(table)
+        # Site type specific recommendations
+        if hasattr(report, 'site_type_recommendations') and report.site_type_recommendations:
+            site_rec_text = Text()
+            for rec in report.site_type_recommendations:
+                site_rec_text.append(f"  • {rec}\n")
+            console.print(
+                Panel(
+                    site_rec_text,
+                    title=f"Recommendations for {getattr(report, 'site_type', 'general').title()} Sites",
+                    border_style="magenta",
+                )
+            )
 
         # Strengths & Weaknesses
         if report.strengths:
@@ -495,38 +481,27 @@ class ReportGenerator:
     # ------------------------------------------------------------------
 
     @staticmethod
-    def _aggregate_content_scores(analyses: list[ContentAnalysis]) -> dict[str, float]:
-        """Average the per-page content strategy metrics."""
-        metrics = [
-            "citation_density",
-            "statistical_evidence",
-            "structured_data",
-            "semantic_html",
-            "metadata_freshness",
-            "readability",
-            "expertise_signals",
-            "multimedia_integration",
-            "uniqueness",
-        ]
-        totals: dict[str, float] = {m: 0.0 for m in metrics}
-        for a in analyses:
-            for m in metrics:
-                totals[m] += getattr(a, m, 0.0)
-        count = len(analyses)
-        return {m: round(totals[m] / count, 3) for m in metrics}
-
-    @staticmethod
     def _aggregate_geo16(analyses: list[ContentAnalysis]) -> dict[str, float]:
         """Average GEO-16 pillar scores across pages."""
-        all_keys: set[str] = set()
-        for a in analyses:
-            all_keys.update(a.geo16_pillars.keys())
-        if not all_keys:
-            return {}
+        from geo_optimizer.metrics import _pillar_values
+
+        all_pillars = [
+            "metadata_freshness", "semantic_html", "structured_data", "content_depth",
+            "citation_density", "statistical_evidence", "expertise_signals", "readability",
+            "topical_authority", "content_freshness", "multimedia_integration",
+            "internal_linking", "mobile_friendliness", "page_speed_signals",
+            "trustworthiness", "uniqueness"
+        ]
+
         result: dict[str, float] = {}
-        for key in sorted(all_keys):
-            values = [a.geo16_pillars.get(key, 0.0) for a in analyses]
-            result[key] = round(sum(values) / len(values), 3)
+        for pillar in all_pillars:
+            values = []
+            for a in analyses:
+                pillar_values = _pillar_values(a.geo16)
+                values.append(pillar_values.get(pillar, 0.0))
+            if values:
+                result[pillar] = round(sum(values) / len(values), 3)
+
         return result
 
     @staticmethod
@@ -536,14 +511,75 @@ class ReportGenerator:
         return sum(values) / len(values)
 
     @staticmethod
-    def _compute_visibility_score(
-        content_scores: dict[str, float], geo16_score: float
-    ) -> float:
-        """Derive a 0-100 AI visibility score from content metrics and GEO-16 composite."""
-        weights = get_config().report.visibility_weights
-        content_avg = ReportGenerator._mean(list(content_scores.values()))
-        raw = content_avg * weights.content + geo16_score * weights.geo16
-        return round(min(100.0, max(0.0, raw * 100)), 1)
+    def _detect_site_type(analyses: list[ContentAnalysis]) -> str:
+        """Detect site type based on content patterns and URL."""
+        # Simple heuristics for site type detection
+        url = analyses[0].url.lower() if analyses else ""
+
+        if any(kw in url for kw in ["blog", "news", "article"]):
+            return "blog"
+        if any(kw in url for kw in ["shop", "store", "product", "cart"]):
+            return "ecommerce"
+        if any(kw in url for kw in ["agency", "studio", "consulting"]):
+            return "agency"
+        if any(kw in url for kw in ["app", "platform", "saas", "dashboard"]):
+            return "saas"
+        if any(kw in url for kw in ["docs", "documentation", "api", "guide"]):
+            return "documentation"
+
+        # Fallback: analyze content patterns
+        avg_expertise = sum(a.geo16.expertise_signals for a in analyses) / len(analyses) if analyses else 0
+        avg_commercial = sum(a.geo16.trustworthiness for a in analyses) / len(analyses) if analyses else 0
+
+        if avg_expertise > 0.6:
+            return "blog"
+        if avg_commercial > 0.6:
+            return "saas"
+
+        return "general"
+
+    @staticmethod
+    def _get_site_type_recommendations(site_type: str, scores: dict[str, float]) -> list[str]:
+        """Get site-type-specific recommendations."""
+        recommendations = {
+            "saas": [
+                "Add case studies with specific metrics (e.g., 'Reduced costs by 40%')",
+                "Include customer testimonials with names and titles",
+                "Create comparison pages vs competitors with objective data",
+                "Add integration/partner logos and documentation links",
+            ],
+            "agency": [
+                "Showcase portfolio items with results metrics",
+                "Add client logos and testimonials with company details",
+                "Include team member bios with credentials",
+                "Create industry-specific landing pages with case studies",
+            ],
+            "blog": [
+                "Cite research papers and studies (add DOI/arXiv links)",
+                "Include author bylines with expertise credentials",
+                "Add 'sources' sections with formatted references",
+                "Update content with current year statistics",
+            ],
+            "ecommerce": [
+                "Add product specifications with comparison tables",
+                "Include customer reviews with ratings breakdown",
+                "Create buying guides with feature comparisons",
+                "Add trust badges and security certifications",
+            ],
+            "documentation": [
+                "Add code examples with expected outputs",
+                "Include version numbers and last-updated dates",
+                "Link to related documentation and tutorials",
+                "Add troubleshooting sections with solutions",
+            ],
+            "general": [
+                "Add authoritative citations and sources",
+                "Include quantitative statistics and data",
+                "Improve content structure with clear headings",
+                "Add author attribution and expertise signals",
+            ],
+        }
+        return recommendations.get(site_type, recommendations["general"])
 
     @staticmethod
     def _identify_strengths(scores: dict[str, float]) -> list[str]:
@@ -594,14 +630,20 @@ class ReportGenerator:
         strengths: list[str],
         weaknesses: list[str],
         pages_analyzed: int,
+        geo16_details: dict[str, float],
+        site_type: str,
     ) -> str:
         """Ask the LLM to write an executive summary using gpt-5.4 with reasoning.
 
         Uses the Responses API with high reasoning effort for a thorough,
         research-backed executive summary.
         """
+        import json
+
         strengths_str = ", ".join(strengths) if strengths else "None identified"
         weaknesses_str = ", ".join(weaknesses) if weaknesses else "None identified"
+        geo16_json = json.dumps(geo16_details, indent=2)
+
         prompt = load_prompt(
             "executive_summary.j2",
             domain=domain,
@@ -609,6 +651,8 @@ class ReportGenerator:
             pages_analyzed=pages_analyzed,
             strengths=strengths_str,
             weaknesses=weaknesses_str,
+            geo16_json=geo16_json,
+            site_type=site_type,
         )
         instructions = load_prompt("executive_summary_system.j2")
         try:

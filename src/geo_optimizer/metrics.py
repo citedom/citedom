@@ -116,17 +116,31 @@ def _measure_content_depth(soup: BeautifulSoup, html: str) -> float:
     return round(min(ratio / cfg.content_depth_divisor, 1.0), 4)
 
 
-def _measure_citation_density(soup: BeautifulSoup, text: str) -> float:
-    """Count outbound links to authoritative domains per 1000 words."""
+def _measure_citation_density(soup: BeautifulSoup, text: str, url: str) -> float:
+    """Count outbound links to authoritative domains per 1000 words.
+
+    Uses LLM-based domain classification with JSON caching instead of hardcoded lists.
+    Falls back to config-based tiered scoring if classifier not available.
+    """
+    from geo_optimizer.domain_classifier import get_classifier
+
     cfg = get_config().geo16
-    authoritative_domains = frozenset(cfg.authoritative_domains)
-    normalization_divisor = cfg.normalization.citation_density_divisor
+
+    # Get the page's own domain to exclude self-links
+    try:
+        page_domain = urlparse(url).netloc.lower()
+    except Exception:
+        page_domain = ""
 
     word_count = len(text.split())
     if word_count == 0:
         return 0.0
 
-    authoritative_count = 0
+    # Try to use domain classifier
+    classifier = get_classifier()
+    total_authority_weight = 0.0
+    classified_count = 0
+
     for a_tag in soup.find_all("a", href=True):
         href = a_tag["href"]
         if not href.startswith("http"):
@@ -135,13 +149,24 @@ def _measure_citation_density(soup: BeautifulSoup, text: str) -> float:
             domain = urlparse(href).netloc.lower()
         except Exception:
             continue
-        for auth_domain in authoritative_domains:
-            if domain.endswith(auth_domain):
-                authoritative_count += 1
-                break
 
-    density = (authoritative_count / word_count) * 1000
-    # Normalize: 5+ authoritative citations per 1000 words is excellent.
+        # Skip self-referential links
+        if domain == page_domain:
+            continue
+
+        # Get authority weight from classifier (uses cache + LLM)
+        weight = classifier.get_authority_weight(domain)
+        if weight > 0:
+            total_authority_weight += weight
+            classified_count += 1
+
+    # Calculate weighted density
+    if classified_count == 0:
+        return 0.0
+
+    density = (total_authority_weight / word_count) * 1000
+    # Normalize: 3+ weighted authority per 1000 words is excellent
+    normalization_divisor = cfg.normalization.citation_density_divisor
     return round(min(density / normalization_divisor, 1.0), 4)
 
 
@@ -355,7 +380,12 @@ def _measure_trustworthiness(soup: BeautifulSoup, url: str) -> float:
 
 
 def _measure_uniqueness() -> float:
-    """Placeholder for content originality — requires LLM-based evaluation."""
+    """Return placeholder uniqueness score.
+
+    The actual uniqueness is evaluated via LLM in the analyzer module
+    and updates the GEO16Score.uniqueness field after initial computation.
+    This placeholder ensures the pillar is present in the initial score.
+    """
     return 0.5
 
 
@@ -383,7 +413,7 @@ def evaluate_geo16(html: str, markdown: str, url: str) -> GEO16Score:
         semantic_html=_check_semantic_html(soup),
         structured_data=_check_structured_data(soup),
         content_depth=_measure_content_depth(soup, html),
-        citation_density=_measure_citation_density(soup, text),
+        citation_density=_measure_citation_density(soup, text, url),
         statistical_evidence=_measure_statistical_evidence(text),
         expertise_signals=_measure_expertise_signals(soup),
         readability=_measure_readability(text),

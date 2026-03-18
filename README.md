@@ -23,23 +23,25 @@ uv run geo-optimizer analyze https://steel.dev --pages 10 -o report.md
 
 - Python 3.12+
 - [Astral uv](https://docs.astral.sh/uv/)
-- `OPENAI_API_KEY` environment variable (uses gpt-5-mini for analysis, gpt-5.4 for report)
+- `OPENAI_API_KEY` environment variable (uses gpt-5.4-mini for analysis, gpt-5.4 for report)
 - `STEEL_API_KEY` environment variable + [Steel CLI](https://steel.dev) installed
 - `lxml` (installed automatically via `uv sync`)
 
 ## What it does
 
 ```
-URL → Steel scrape → GEO-16 heuristics → LLM analysis → Research-backed report
-         (parallel)    (16 quality pillars)  (gpt-5-mini)    (gpt-5.4 reasoning)
+URL → Steel scrape → GEO-16 evaluation → LLM analysis → Research-backed report
+         (parallel)    (16 pillars + domain     (uniqueness +      (gpt-5.4 reasoning)
+                        classification)        site detection)
 ```
 
 1. **Discovers** all pages via sitemap.xml (with sitemap index support) or homepage link crawling
 2. **Scrapes** pages in parallel (5 concurrent) using Steel CLI with proxy support
-3. **Evaluates** each page against the GEO-16 quality framework (16 heuristic-based pillar scores)
-4. **Enhances** scores with LLM-based content analysis (citation quality, readability, uniqueness, etc.)
-5. **Generates** a prioritized report with an executive summary written by gpt-5.4 using the Responses API with high reasoning effort
-6. **Persists** everything to a timestamped `runs/` directory (raw HTML, markdown, metadata JSON, per-page analysis, final report)
+3. **Evaluates** each page against the GEO-16 quality framework (16 pillar scores with LLM-enhanced metrics)
+4. **Classifies** external domains using LLM with JSON caching for smart citation authority scoring
+5. **Detects** site type (blog, SaaS, agency, ecommerce) for context-aware recommendations
+6. **Generates** a prioritized report with an executive summary written by gpt-5.4 using the Responses API
+7. **Persists** everything to a timestamped `runs/` directory (raw HTML, markdown, metadata JSON, per-page analysis, final report)
 
 ## Commands
 
@@ -68,11 +70,11 @@ Same options as `analyze` minus `--pages`. Scrapes only the given URL with no si
 
 ### Custom configuration
 
-All tunable parameters (model names, scoring weights, thresholds, timeouts, concurrency) live in `src/geo_optimizer/config.yaml`. To override any value without editing the source:
+All tunable parameters (model names, scoring weights, thresholds, timeouts, concurrency) live in `config.yaml` at the project root. To override any value without editing the source:
 
 ```bash
 # Copy the bundled config
-cp src/geo_optimizer/config.yaml my-config.yaml
+cp config.yaml my-config.yaml
 
 # Edit as needed (e.g. change model, adjust weights)
 # Then pass it to either command
@@ -96,7 +98,7 @@ runs/
       steel.dev_docs.md
       steel.dev_docs_metadata.json
     analyses/
-      steel.dev_index_analysis.json     # Per-page GEO-16 + content scores
+      steel.dev_index_analysis.json     # Per-page GEO-16 scores
       steel.dev_docs_analysis.json
     report.json                         # Full structured report
     report.md                           # Rendered markdown report
@@ -114,7 +116,7 @@ The analyzer evaluates each page against 16 signals that predict whether AI sear
 | Semantic HTML | Boolean | Use of `<article>`, `<section>`, `<nav>`, `<header>`, `<footer>`, `<main>` |
 | Structured data | Boolean | JSON-LD / Schema.org markup |
 | Content depth | Float | Ratio of substantive text to total HTML |
-| Citation density | Float | Outbound links to authoritative domains per 1000 words |
+| Citation density | Float | Weighted outbound links (LLM-classified domain authority) |
 | Statistical evidence | Float | Numbers, percentages, and statistical language |
 | Expertise signals | Float | Author attribution, credentials, bylines |
 | Readability | Float | Sentence/word length heuristic (Flesch-Kincaid proxy) |
@@ -129,56 +131,84 @@ The analyzer evaluates each page against 16 signals that predict whether AI sear
 
 **Target:** overall score >= 0.70 with >= 12 pillars passing (> 0.5 threshold).
 
-## Content strategy scoring
+### Key GEO findings
 
-Beyond the technical GEO-16 pillars, the analyzer uses LLM evaluation to score 8 content strategies from the foundational GEO research:
+Research shows these optimizations have the highest impact:
 
-| Strategy | Research impact |
-|----------|----------------|
-| Authoritative citations | 30-40% visibility improvement |
-| Statistical evidence | 30-40% visibility improvement |
-| Expert quotations | 30-40% visibility improvement |
-| Content fluency | 15-30% visibility improvement |
-| Technical terminology | Moderate improvement |
-| Authoritative tone | Moderate improvement |
-| Language clarity | Moderate improvement |
-| Content uniqueness | 10-20% visibility improvement |
+| Optimization | Visibility improvement |
+|--------------|------------------------|
+| Add authoritative citations | 30-40% |
+| Include statistical evidence | 30-40% |
+| Add expert quotations | 30-40% |
+| Improve content fluency | 15-30% |
+| Differentiate with unique insights | 10-20% |
 
-Key finding: **keyword stuffing does NOT work** for generative engines. Traditional SEO tactics fail because LLMs evaluate content quality, not keyword density.
+**Important:** Traditional SEO keyword stuffing does NOT work for generative engines. LLMs evaluate content quality, not keyword density.
+
+## Smart domain classification
+
+Citation authority scoring uses LLM-based domain classification instead of hardcoded lists:
+
+```
+domain_cache/
+  classifications.json      # Cached domain categories (committed to git)
+```
+
+**How it works:**
+1. Common domains (github.com, wikipedia.org, etc.) use fast heuristics
+2. Unknown domains are classified by LLM into categories: academic (1.0), news (0.8), industry (0.6), blog (0.4), social (0.1), etc.
+3. Results are cached in JSON for future runs
+
+This means the system gets smarter over time and adapts to new domains without config changes.
+
+## Context-aware recommendations
+
+The analyzer detects site type and provides tailored recommendations:
+
+| Site type | Example recommendations |
+|-----------|------------------------|
+| **Blog** | Cite research papers, add author bylines, include sources sections |
+| **SaaS** | Add case studies with metrics, include customer testimonials, create comparison pages |
+| **Agency** | Showcase portfolio with results, add client logos, create industry landing pages |
+| **Ecommerce** | Add product specs with tables, include review breakdowns, create buying guides |
 
 ## Architecture
 
 ```
-src/geo_optimizer/
-├── cli.py              # Typer CLI with analyze/quick commands
-├── scraper.py          # Steel CLI integration + BeautifulSoup parsing
-├── metrics.py          # GEO-16 heuristic evaluation (16 pillar scorers)
-├── analyzer.py         # Core engine: heuristics + LLM scoring + SWOT
-├── llm.py              # OpenAI client (Chat Completions + Responses API)
-├── report.py           # Report generation (terminal + markdown)
-├── run_context.py      # Per-run persistence (timestamped runs/ dirs)
-├── config.yaml         # All tunable parameters (models, weights, thresholds)
-├── config.py           # Pydantic config loader with singleton caching
-└── prompts/            # All LLM prompts as Jinja2 templates
-    ├── __init__.py     # load_prompt() template loader
-    ├── strategy_*.j2   # Content strategy evaluation
-    ├── swot_*.j2       # Strengths/weaknesses/opportunities
-    ├── queries_*.j2    # Query suggestion
-    ├── competitor_*.j2 # Competitor analysis
-    ├── executive_*.j2  # Executive summary (gpt-5.4 reasoning)
-    ├── enhance_*.j2    # Per-page LLM enhancement
-    ├── geval_*.j2      # G-Eval numeric scoring
-    └── README.md       # Template documentation
+geo-optimizer/
+├── config.yaml                    # All tunable parameters
+├── domain_cache/
+│   └── classifications.json        # LLM-classified domains (committed)
+├── runs/                           # Analysis outputs (gitignored)
+└── src/geo_optimizer/
+    ├── cli.py                      # Typer CLI with analyze/quick commands
+    ├── scraper.py                  # Steel CLI integration + BeautifulSoup parsing
+    ├── metrics.py                  # GEO-16 heuristic evaluation (16 pillar scorers)
+    ├── analyzer.py                 # Core engine: heuristics + LLM uniqueness + SWOT
+    ├── domain_classifier.py        # LLM domain classification with JSON caching
+    ├── llm.py                      # OpenAI client (Chat Completions + Responses API)
+    ├── report.py                   # Report generation (terminal + markdown)
+    ├── run_context.py              # Per-run persistence (timestamped runs/ dirs)
+    ├── config.py                   # Pydantic config loader with singleton caching
+    └── prompts/                    # All LLM prompts as Jinja2 templates
+        ├── __init__.py             # load_prompt() template loader
+        ├── uniqueness_*.j2         # Content originality evaluation
+        ├── swot_*.j2               # Strengths/weaknesses/opportunities
+        ├── queries_*.j2            # Query suggestion
+        ├── competitor_*.j2         # Competitor analysis
+        ├── executive_*.j2          # Executive summary (gpt-5.4 reasoning)
+        └── README.md               # Template documentation
 ```
 
 ### Model usage
 
 | Task | Model | API |
 |------|-------|-----|
-| Page analysis, SWOT, scoring | gpt-5-mini | Chat Completions |
-| Executive summary | gpt-5.4 | Responses API (reasoning effort: high) |
+| Uniqueness, SWOT, scoring | gpt-5.4-mini | Responses API (low reasoning) |
+| Domain classification | gpt-5.4-mini | Responses API (low reasoning) |
+| Executive summary | gpt-5.4 | Responses API (high reasoning) |
 
-The Responses API is used for the executive summary because reasoning models produce more thorough, research-grounded analysis. Falls back to Chat Completions if the Responses API is unavailable.
+The Responses API with reasoning effort produces more thorough, research-grounded analysis. All scoring uses deterministic reasoning settings for consistent results.
 
 ## Testing
 
@@ -186,7 +216,7 @@ The Responses API is used for the executive summary because reasoning models pro
 uv run pytest tests/ -v
 ```
 
-74 tests covering configuration loading, metrics evaluation, scraper parsing, report formatting, run context persistence, and prompt template loading. All tests use real sample data — no mocks.
+116 tests covering configuration loading, metrics evaluation, domain classification, scraper parsing, report formatting, run context persistence, and prompt template loading. All tests use real sample data — no mocks.
 
 ## References
 

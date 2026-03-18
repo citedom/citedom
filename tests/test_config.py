@@ -29,7 +29,6 @@ class TestLoadDefaultConfig:
     def test_geo16_section_populated(self):
         cfg = load_config()
         assert len(cfg.geo16.pillar_weights) == 16
-        assert len(cfg.geo16.authoritative_domains) == 15
 
     def test_analysis_section_populated(self):
         cfg = load_config()
@@ -193,13 +192,6 @@ class TestConfigValuesMatchDefaults:
         assert cfg.report.recommendation_trigger == 0.4
         assert cfg.report.visibility_weights.content == 0.6
         assert cfg.report.visibility_weights.geo16 == 0.4
-
-    def test_authoritative_domains(self):
-        cfg = load_config()
-        domains = cfg.geo16.authoritative_domains
-        assert "wikipedia.org" in domains
-        assert "arxiv.org" in domains
-        assert "scholar.google.com" in domains
 
     def test_geo_strategies(self):
         cfg = load_config()

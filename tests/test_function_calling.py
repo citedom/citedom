@@ -10,9 +10,9 @@ from geo_optimizer.analyzer import (
     COMPETITOR_TOOL,
     QUERIES_TOOL,
     SWOT_TOOL,
+    UNIQUENESS_TOOL,
     ContentAnalysis,
     GEOAnalyzer,
-    _build_strategy_tool,
     _compute_visibility_score,
     _truncate,
 )
@@ -32,40 +32,28 @@ def _clean_config():
 # ---------------------------------------------------------------------------
 
 
-class TestStrategyToolSchema:
-    def test_builds_with_all_strategies(self):
-        strategies = get_config().analysis.geo_strategies
-        tool = _build_strategy_tool(strategies)
-        assert tool["type"] == "function"
-        assert tool["name"] == "score_strategies"
-        assert tool["strict"] is True
+class TestUniquenessToolSchema:
+    def test_type_and_name(self):
+        assert UNIQUENESS_TOOL["type"] == "function"
+        assert UNIQUENESS_TOOL["name"] == "score_uniqueness"
 
-    def test_all_strategies_in_properties(self):
-        strategies = get_config().analysis.geo_strategies
-        tool = _build_strategy_tool(strategies)
-        props = tool["parameters"]["properties"]
-        assert set(props.keys()) == set(strategies)
+    def test_strict_mode(self):
+        assert UNIQUENESS_TOOL["strict"] is True
 
-    def test_all_strategies_required(self):
-        strategies = get_config().analysis.geo_strategies
-        tool = _build_strategy_tool(strategies)
-        assert set(tool["parameters"]["required"]) == set(strategies)
+    def test_has_required_fields(self):
+        required = set(UNIQUENESS_TOOL["parameters"]["required"])
+        assert required == {"score", "reasoning"}
 
     def test_no_additional_properties(self):
-        strategies = get_config().analysis.geo_strategies
-        tool = _build_strategy_tool(strategies)
-        assert tool["parameters"]["additionalProperties"] is False
+        assert UNIQUENESS_TOOL["parameters"]["additionalProperties"] is False
 
-    def test_each_property_is_number(self):
-        strategies = get_config().analysis.geo_strategies
-        tool = _build_strategy_tool(strategies)
-        for prop in tool["parameters"]["properties"].values():
-            assert prop["type"] == "number"
+    def test_score_is_number(self):
+        props = UNIQUENESS_TOOL["parameters"]["properties"]
+        assert props["score"]["type"] == "number"
 
-    def test_builds_with_custom_strategies(self):
-        tool = _build_strategy_tool(["foo", "bar"])
-        assert set(tool["parameters"]["properties"].keys()) == {"foo", "bar"}
-        assert set(tool["parameters"]["required"]) == {"foo", "bar"}
+    def test_reasoning_is_string(self):
+        props = UNIQUENESS_TOOL["parameters"]["properties"]
+        assert props["reasoning"]["type"] == "string"
 
 
 class TestSwotToolSchema:
@@ -175,15 +163,9 @@ class TestAnalyzerWithFunctionCalling:
     def fake_llm(self):
         return FakeLLMClient(
             function_call_results={
-                "score_strategies": {
-                    "citing_sources": 0.8,
-                    "statistical_evidence": 0.6,
-                    "quotations": 0.3,
-                    "fluency": 0.9,
-                    "technical_terminology": 0.7,
-                    "authoritative_tone": 0.5,
-                    "simple_language": 0.8,
-                    "unique_vocabulary": 0.4,
+                "score_uniqueness": {
+                    "score": 0.7,
+                    "reasoning": "Content shows original insights",
                 },
                 "report_swot": {
                     "strengths": ["Good citations", "Clear writing"],
@@ -204,11 +186,10 @@ class TestAnalyzerWithFunctionCalling:
         assert result.url == "https://example.com"
 
     @pytest.mark.asyncio
-    async def test_strategy_scores_from_function_call(self, fake_llm, sample_scrape):
+    async def test_uniqueness_from_function_call(self, fake_llm, sample_scrape):
         analyzer = GEOAnalyzer(fake_llm)
         result = await analyzer.analyze_page(sample_scrape, "Test content")
-        assert result.content_strategies["citing_sources"] == 0.8
-        assert result.content_strategies["fluency"] == 0.9
+        assert result.geo16.uniqueness == 0.7
 
     @pytest.mark.asyncio
     async def test_swot_from_function_call(self, fake_llm, sample_scrape):
@@ -225,8 +206,8 @@ class TestAnalyzerWithFunctionCalling:
         assert "example query 1" in result.competitor_queries
 
     @pytest.mark.asyncio
-    async def test_strategy_fallback_on_error(self, sample_scrape):
-        """When function calling fails, strategies should default to 0.0."""
+    async def test_uniqueness_fallback_on_error(self, sample_scrape):
+        """When uniqueness function call fails, should default to 0.5."""
         llm = FakeLLMClient(function_call_results={
             "report_swot": {
                 "strengths": [], "weaknesses": [], "opportunities": [],
@@ -235,15 +216,13 @@ class TestAnalyzerWithFunctionCalling:
         })
         analyzer = GEOAnalyzer(llm)
         result = await analyzer.analyze_page(sample_scrape, "Test content")
-        strategies = get_config().analysis.geo_strategies
-        for strategy in strategies:
-            assert result.content_strategies[strategy] == 0.0
+        assert result.geo16.uniqueness == 0.5
 
     @pytest.mark.asyncio
     async def test_swot_fallback_on_error(self, sample_scrape):
         """When SWOT function call fails, lists should be empty."""
         llm = FakeLLMClient(function_call_results={
-            "score_strategies": {s: 0.5 for s in get_config().analysis.geo_strategies},
+            "score_uniqueness": {"score": 0.5, "reasoning": "N/A"},
             "suggest_queries": {"queries": []},
         })
         analyzer = GEOAnalyzer(llm)
@@ -256,7 +235,7 @@ class TestAnalyzerWithFunctionCalling:
     async def test_queries_fallback_on_error(self, sample_scrape):
         """When queries function call fails, list should be empty."""
         llm = FakeLLMClient(function_call_results={
-            "score_strategies": {s: 0.5 for s in get_config().analysis.geo_strategies},
+            "score_uniqueness": {"score": 0.5, "reasoning": "N/A"},
             "report_swot": {
                 "strengths": [], "weaknesses": [], "opportunities": [],
             },
@@ -290,17 +269,16 @@ class TestAnalyzerWithFunctionCalling:
 
 
 # ---------------------------------------------------------------------------
-# Strategy scores clamping
+# Uniqueness score clamping
 # ---------------------------------------------------------------------------
 
 
-class TestStrategyClamping:
+class TestUniquenessClamping:
     @pytest.mark.asyncio
-    async def test_scores_clamped_to_0_1(self):
-        """Scores outside 0-1 should be clamped."""
-        strategies = get_config().analysis.geo_strategies
+    async def test_uniqueness_clamped_to_0_1(self):
+        """Uniqueness score outside 0-1 should be clamped."""
         llm = FakeLLMClient(function_call_results={
-            "score_strategies": {s: 1.5 for s in strategies},
+            "score_uniqueness": {"score": 1.5, "reasoning": "Too high"},
             "report_swot": {"strengths": [], "weaknesses": [], "opportunities": []},
             "suggest_queries": {"queries": []},
         })
@@ -309,8 +287,7 @@ class TestStrategyClamping:
             {"url": "https://example.com", "html": "<html></html>"},
             "Test",
         )
-        for score in result.content_strategies.values():
-            assert 0.0 <= score <= 1.0
+        assert 0.0 <= result.geo16.uniqueness <= 1.0
 
 
 # ---------------------------------------------------------------------------

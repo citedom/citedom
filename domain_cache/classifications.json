@@ -1,0 +1,120 @@
+{
+  "_comment": "Pre-classified domains for citation authority scoring. New domains are added automatically by LLM classification.",
+  "_version": 1,
+
+  "academic": {
+    "arxiv.org": {"weight": 1.0, "reason": "Academic preprint server"},
+    "scholar.google.com": {"weight": 1.0, "reason": "Academic search engine"},
+    "pubmed.ncbi.nlm.nih.gov": {"weight": 1.0, "reason": "Medical research database"},
+    "nature.com": {"weight": 1.0, "reason": "Scientific journal"},
+    "science.org": {"weight": 1.0, "reason": "Scientific journal"},
+    "ieee.org": {"weight": 1.0, "reason": "Engineering standards body"},
+    "acm.org": {"weight": 1.0, "reason": "Computing association"},
+    "dl.acm.org": {"weight": 1.0, "reason": "ACM digital library"},
+    "springer.com": {"weight": 1.0, "reason": "Academic publisher"},
+    "wiley.com": {"weight": 1.0, "reason": "Academic publisher"},
+    "sciencedirect.com": {"weight": 1.0, "reason": "Elsevier database"},
+    "jstor.org": {"weight": 1.0, "reason": "Academic archive"},
+    "doi.org": {"weight": 1.0, "reason": "DOI resolver"},
+    "semanticscholar.org": {"weight": 1.0, "reason": "AI research search"}
+  },
+
+  "government": {
+    ".gov": {"weight": 1.0, "reason": "US government domain"},
+    "cdc.gov": {"weight": 1.0, "reason": "US Centers for Disease Control"},
+    "nih.gov": {"weight": 1.0, "reason": "National Institutes of Health"},
+    "who.int": {"weight": 1.0, "reason": "World Health Organization"},
+    "nasa.gov": {"weight": 1.0, "reason": "NASA"},
+    "europa.eu": {"weight": 1.0, "reason": "European Union"},
+    ".mil": {"weight": 1.0, "reason": "US military domain"}
+  },
+
+  "reference": {
+    "wikipedia.org": {"weight": 0.7, "reason": "Encyclopedia"},
+    "wiktionary.org": {"weight": 0.6, "reason": "Dictionary"},
+    "wikidata.org": {"weight": 0.6, "reason": "Knowledge base"},
+    "britannica.com": {"weight": 0.7, "reason": "Encyclopedia"}
+  },
+
+  "news": {
+    "reuters.com": {"weight": 0.8, "reason": "Wire service"},
+    "apnews.com": {"weight": 0.8, "reason": "Wire service"},
+    "bbc.com": {"weight": 0.8, "reason": "Major broadcaster"},
+    "nytimes.com": {"weight": 0.8, "reason": "Major newspaper"},
+    "wsj.com": {"weight": 0.8, "reason": "Major newspaper"},
+    "ft.com": {"weight": 0.8, "reason": "Major newspaper"},
+    "economist.com": {"weight": 0.8, "reason": "Magazine"},
+    "bloomberg.com": {"weight": 0.8, "reason": "Financial news"},
+    "techcrunch.com": {"weight": 0.7, "reason": "Tech news"},
+    "wired.com": {"weight": 0.7, "reason": "Tech magazine"},
+    "theverge.com": {"weight": 0.7, "reason": "Tech news"},
+    "forbes.com": {"weight": 0.7, "reason": "Business magazine"},
+    "guardian.com": {"weight": 0.8, "reason": "Major newspaper"},
+    "washingtonpost.com": {"weight": 0.8, "reason": "Major newspaper"},
+    "axios.com": {"weight": 0.7, "reason": "News outlet"}
+  },
+
+  "industry": {
+    "github.com": {"weight": 0.6, "reason": "Code hosting"},
+    "gitlab.com": {"weight": 0.5, "reason": "Code hosting"},
+    "bitbucket.org": {"weight": 0.5, "reason": "Code hosting"},
+    "stackoverflow.com": {"weight": 0.5, "reason": "Developer Q&A"},
+    "stackexchange.com": {"weight": 0.5, "reason": "Q&A network"},
+    "developer.mozilla.org": {"weight": 0.6, "reason": "Web documentation"},
+    "w3.org": {"weight": 0.9, "reason": "Web standards"},
+    "ietf.org": {"weight": 0.9, "reason": "Internet standards"},
+    "aws.amazon.com": {"weight": 0.6, "reason": "AWS docs"},
+    "cloud.google.com": {"weight": 0.6, "reason": "GCP docs"},
+    "learn.microsoft.com": {"weight": 0.6, "reason": "Microsoft docs"},
+    "docs.microsoft.com": {"weight": 0.6, "reason": "Microsoft docs"},
+    "developers.google.com": {"weight": 0.6, "reason": "Google dev docs"},
+    "docs.github.com": {"weight": 0.6, "reason": "GitHub docs"},
+    "stripe.com/docs": {"weight": 0.6, "reason": "Stripe docs"},
+    "vercel.com/docs": {"weight": 0.5, "reason": "Vercel docs"},
+    "netlify.com/docs": {"weight": 0.5, "reason": "Netlify docs"},
+    "openai.com": {"weight": 0.6, "reason": "AI company"},
+    "anthropic.com": {"weight": 0.6, "reason": "AI company"},
+    "deepmind.com": {"weight": 0.6, "reason": "AI research"},
+    "huggingface.co": {"weight": 0.6, "reason": "ML platform"}
+  },
+
+  "community": {
+    "reddit.com": {"weight": 0.4, "reason": "Discussion forum"},
+    "hn.algolia.com": {"weight": 0.4, "reason": "Hacker News search"},
+    "news.ycombinator.com": {"weight": 0.4, "reason": "Hacker News"},
+    "discourse.org": {"weight": 0.4, "reason": "Forum software"},
+    "discord.com": {"weight": 0.3, "reason": "Chat platform"},
+    "slack.com": {"weight": 0.3, "reason": "Chat platform"}
+  },
+
+  "blog": {
+    "medium.com": {"weight": 0.4, "reason": "Blogging platform"},
+    "substack.com": {"weight": 0.4, "reason": "Newsletter platform"},
+    "dev.to": {"weight": 0.4, "reason": "Developer blog"},
+    "hashnode.com": {"weight": 0.3, "reason": "Developer blog"},
+    "ghost.org": {"weight": 0.3, "reason": "Blog platform"}
+  },
+
+  "social": {
+    "twitter.com": {"weight": 0.1, "reason": "Social media"},
+    "x.com": {"weight": 0.1, "reason": "Social media"},
+    "facebook.com": {"weight": 0.1, "reason": "Social media"},
+    "linkedin.com": {"weight": 0.15, "reason": "Professional network"},
+    "instagram.com": {"weight": 0.1, "reason": "Social media"},
+    "tiktok.com": {"weight": 0.05, "reason": "Social media"},
+    "pinterest.com": {"weight": 0.1, "reason": "Social media"},
+    "youtube.com": {"weight": 0.2, "reason": "Video platform"},
+    "twitch.tv": {"weight": 0.15, "reason": "Streaming platform"}
+  },
+
+  "excluded": {
+    "bit.ly": {"weight": 0.0, "reason": "URL shortener"},
+    "t.co": {"weight": 0.0, "reason": "URL shortener"},
+    "goo.gl": {"weight": 0.0, "reason": "URL shortener"},
+    "tinyurl.com": {"weight": 0.0, "reason": "URL shortener"},
+    "ow.ly": {"weight": 0.0, "reason": "URL shortener"},
+    "is.gd": {"weight": 0.0, "reason": "URL shortener"},
+    "buff.ly": {"weight": 0.0, "reason": "URL shortener"},
+    "spam": {"weight": 0.0, "reason": "Exclude all spam markers"}
+  }
+}

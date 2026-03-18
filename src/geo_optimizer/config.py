@@ -68,11 +68,14 @@ class NormalizationConfig(BaseModel):
 
 
 class GEO16Config(BaseModel):
-    """GEO-16 pillar weights, thresholds, and domain lists."""
+    """GEO-16 pillar weights and thresholds.
+
+    Domain classifications are handled by domain_classifier module
+    with JSON caching at domain_cache/classifications.json.
+    """
 
     pillar_pass_threshold: float = 0.5
     pillar_weights: dict[str, float] = Field(default_factory=dict)
-    authoritative_domains: list[str] = Field(default_factory=list)
     normalization: NormalizationConfig = Field(default_factory=NormalizationConfig)
     readability_target_grade: int = 8
     content_freshness_reference_year: int = 2026
@@ -141,7 +144,8 @@ class Settings(BaseModel):
     report: ReportConfig = Field(default_factory=ReportConfig)
 
 
-_CONFIG_PATH = Path(__file__).parent / "config.yaml"
+# Config file at project root (committed to git)
+_CONFIG_PATH = Path(__file__).parent.parent.parent / "config.yaml"
 _cached_config: Optional[Settings] = None
 
 
