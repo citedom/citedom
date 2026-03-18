@@ -1,0 +1,55 @@
+{
+  "url": "https://steel.dev/blog/steel-vs-browserbase-a-practical-comparison",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.42,
+    "overall_score": 0.091,
+    "pillar_count": 1
+  },
+  "strengths": [
+    "Clear comparison-topic intent from the URL suggests the page can satisfy high-intent navigational and evaluation queries.",
+    "Page speed signals are strong (1.0), which supports crawlability and user experience for AI search systems.",
+    "Trustworthiness is moderate (0.4), indicating there is at least some baseline credibility to build on.",
+    "Content freshness exists at a low level (0.2), so the page is not entirely stale and can be updated efficiently."
+  ],
+  "weaknesses": [
+    "Extremely low overall GEO score (0.095) and only 1 passing pillar mean the page is currently weak for AI search visibility.",
+    "No semantic HTML or structured data, reducing machine readability and eligibility for rich extraction.",
+    "Zero citation density, statistical evidence, expertise signals, readability, topical authority, and multimedia integration, leaving the page with little extractable authority.",
+    "No internal linking and poor mobile friendliness signals hinder discoverability, context flow, and user experience.",
+    "Very low content depth and weak uniqueness (0.42) suggest thin, potentially generic comparison content that AI systems may not trust or quote."
+  ],
+  "opportunities": [
+    "Add concrete citations, benchmark stats, and direct quotes from product docs, reviews, or third-party sources to improve extractability and trust.",
+    "Rebuild the page with semantic structure and schema markup such as Article, FAQ, and Product/SoftwareApplication to improve machine interpretation.",
+    "Expand the comparison with a detailed feature-by-feature matrix, use cases, pricing, performance, and decision criteria to raise content depth and topical authority.",
+    "Improve readability with concise headings, scannable tables, and plain-language summaries so AI systems can more easily summarize the page.",
+    "Add internal links to related comparisons, product pages, and supporting blog posts to strengthen topical clustering and crawl paths."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel vs Browserbase comparison",
+    "Steel browser automation platform vs Browserbase",
+    "Browserbase alternatives for web automation",
+    "best browser automation platform for AI agents",
+    "Steel.dev vs Browserbase pricing and features",
+    "practical comparison of Steel and Browserbase",
+    "which is better Steel or Browserbase for scraping and automation",
+    "browser infrastructure for AI agents comparison"
+  ]
+}

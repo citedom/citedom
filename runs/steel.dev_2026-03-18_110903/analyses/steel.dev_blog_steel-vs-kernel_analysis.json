@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/steel-vs-kernel",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.58,
+    "overall_score": 0.099,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "The page appears highly unique to the Steel vs Kernel topic, which can help distinguish it from generic SaaS content.",
+    "Page speed signals are strong, supporting crawlability and user experience.",
+    "The topic is comparative and likely intent-aligned for users researching alternatives or evaluation.",
+    "Trustworthiness is moderate, suggesting some baseline credibility rather than purely promotional copy."
+  ],
+  "weaknesses": [
+    "No citations, statistics, or quotes are present, eliminating the strongest GEO signals for AI answer inclusion.",
+    "Missing semantic HTML, structured data, and metadata freshness reduce machine readability and index interpretation.",
+    "Content depth, readability, and expertise signals are effectively absent, giving models little substantive material to summarize.",
+    "Internal linking and multimedia integration are missing, limiting contextual reinforcement and engagement.",
+    "Overall score and pillar count are very low, indicating the page is unlikely to be competitive in AI search results as-is."
+  ],
+  "opportunities": [
+    "Add cited claims, quantified benchmarks, and expert quotes comparing Steel and Kernel to materially improve AI retrieval potential.",
+    "Rewrite the page with clear headings, comparison tables, and concise prose to raise readability and content depth.",
+    "Implement Article/FAQ structured data plus semantic HTML elements to improve entity extraction and snippet eligibility.",
+    "Add author bios, technical references, and update timestamps to strengthen expertise and freshness signals.",
+    "Create internal links to related docs, use supporting visuals, and include use-case examples to broaden topical authority."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel vs Kernel comparison",
+    "Steel vs Kernel browser automation",
+    "Steel browser automation vs Kernel AI browser",
+    "differences between Steel and Kernel",
+    "best browser automation framework Steel vs Kernel",
+    "Steel.dev vs Kernel.dev",
+    "when to use Steel instead of Kernel",
+    "Kernel alternative to Steel",
+    "headless browser automation platform comparison",
+    "Steel and Kernel pricing features comparison"
+  ]
+}

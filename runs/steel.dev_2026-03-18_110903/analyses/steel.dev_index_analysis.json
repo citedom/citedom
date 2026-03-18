@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0462,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.7015,
+    "expertise_signals": 0.0,
+    "readability": 0.5549,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.4,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.5,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.42,
+    "overall_score": 0.5731,
+    "pillar_count": 8
+  },
+  "strengths": [
+    "Clear primary topic and strong topical authority around browser infrastructure for AI agents, helping the page align with high-intent AI search queries.",
+    "Structured data is present, which improves machine readability and can support richer AI extraction.",
+    "Metadata freshness and content freshness are both strong, signaling an actively maintained product page.",
+    "Statistical evidence is reasonably strong, which can help AI systems trust performance claims when they are surfaced clearly.",
+    "Mobile friendliness is strong, reducing friction for AI-driven retrieval and user experience on the page."
+  ],
+  "weaknesses": [
+    "Content depth is extremely low and the page appears repetitive, limiting the amount of useful information AI systems can extract.",
+    "Semantic HTML is missing, which reduces clarity of page structure and makes key sections harder for AI to parse.",
+    "Expertise signals are absent, so the page lacks authoritativeness markers such as authorship, team credentials, or technical proof points.",
+    "Internal linking is absent, weakening topical clustering and limiting authority transfer to related pages.",
+    "Trustworthiness is weak, with limited visible citations, references, case studies, or third-party validation."
+  ],
+  "opportunities": [
+    "Add concise, citation-backed proof points: benchmarks, usage stats, customer quotes, and concrete examples of browser automation outcomes to improve AI retrieval.",
+    "Rebuild the page with semantic HTML headings, sections, lists, and FAQs so key concepts are easier for AI systems to extract and summarize.",
+    "Expand content depth with use cases, architecture details, security/reliability information, and implementation guidance tailored to AI agent developers.",
+    "Add expertise and trust signals such as author/company credentials, OSS repository links, security documentation, customer logos, and integration docs.",
+    "Create internal links from the homepage to product docs, tutorials, pricing, and case studies to strengthen topical authority and crawl paths."
+  ],
+  "ai_visibility_score": 57.7,
+  "competitor_queries": [
+    "Steel open source browser API for AI agents",
+    "browser infrastructure for AI agents open source",
+    "how to control fleets of browsers in the cloud",
+    "Steel SDK browser automation for AI agents",
+    "open source browser API cloud browsers",
+    "AI agent browser automation platform",
+    "browser infrastructure for AI agents website",
+    "Steel.dev browser API documentation",
+    "cloud browser fleet management API for AI agents",
+    "open source browser automation for AI workflows"
+  ]
+}

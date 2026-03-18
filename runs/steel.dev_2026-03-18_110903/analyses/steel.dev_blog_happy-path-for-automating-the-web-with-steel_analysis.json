@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/happy-path-for-automating-the-web-with-steel",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0604,
+    "citation_density": 0.5964,
+    "statistical_evidence": 0.1571,
+    "expertise_signals": 0.0,
+    "readability": 0.3333,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.1,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.38,
+    "overall_score": 0.4766,
+    "pillar_count": 6
+  },
+  "strengths": [
+    "Strong topical authority and freshness signals for a focused web automation/AI-agent topic, which helps the page align with intent and recency-sensitive searches.",
+    "Structured data is present, improving machine interpretation of the page and eligibility for richer AI search understanding.",
+    "High citation density suggests the content already includes external references or source-like signals that can support answer extraction.",
+    "The article is mobile-friendly, which supports accessibility and crawl usability on AI-first search experiences."
+  ],
+  "weaknesses": [
+    "Very thin content depth limits the page’s ability to answer follow-up questions comprehensively or establish robust topical coverage.",
+    "Semantic HTML is missing, which can reduce clarity of headings, sections, code blocks, and key entities for AI parsers.",
+    "Expertise signals are absent, weakening trust and authority for a technical automation guide.",
+    "Internal linking is absent, reducing contextual reinforcement across related Steel content and limiting topical cluster strength.",
+    "Readability is low, and the page contains duplicated code/text blocks, which hurts fluency and may confuse extraction models."
+  ],
+  "opportunities": [
+    "Expand the guide with concrete examples, FAQs, edge cases, and troubleshooting to improve depth and increase answer completeness.",
+    "Add semantic HTML structure, clear heading hierarchy, and labeled code samples so AI systems can better extract steps, entities, and procedures.",
+    "Include author bio, credentials, and editorial context plus a concise trust statement to strengthen expertise and trustworthiness.",
+    "Add more high-quality citations, benchmarks, and measurable outcomes around browser session startup time, reliability, or scaling to boost citation/statistical evidence.",
+    "Improve fluency by removing duplicated sections, tightening prose, and adding short summaries or bullet takeaways near each step."
+  ],
+  "ai_visibility_score": 48.3,
+  "competitor_queries": [
+    "Steel cloud browser automation guide",
+    "how to automate the web with Steel SDK",
+    "managed cloud browser API for AI agents",
+    "replace local Puppeteer with cloud browser sessions",
+    "Steel browser sessions for web automation",
+    "how to use Steel API key for browser automation",
+    "Puppeteer-core with Steel managed browser infrastructure",
+    "production web automation with cloud browser sessions",
+    "automating a real browser workflow in minutes",
+    "browser automation for AI agents using Steel"
+  ]
+}

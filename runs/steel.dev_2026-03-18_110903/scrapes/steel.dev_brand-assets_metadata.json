@@ -1,0 +1,49 @@
+{
+  "url": "https://steel.dev/brand-assets",
+  "title": "Steel | Open-source Headless Browser API",
+  "meta_description": "Steel is an open-source browser API purpose-built for AI agents.",
+  "headings": [
+    "h1: SteelBrand Assets",
+    "h3: SteelBrand Assets",
+    "h4: Logo and",
+    "h4: Wordmark",
+    "h4: Color",
+    "h4: Palette",
+    "h4: Product",
+    "h4: Showcase"
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "logo": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png",
+      "description": "Open-source browser API purpose-built for AI agents.",
+      "sameAs": [
+        "https://x.com/steeldotdev",
+        "https://github.com/steel-dev",
+        "https://discord.gg/steel-dev"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "description": "Cloud browser infrastructure for AI agents. Open-source browser API with managed sessions, anti-bot stealth, and session persistence.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "url": "https://steel.dev/"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://steel.dev/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ],
+  "link_count": 18,
+  "status_code": 200
+}

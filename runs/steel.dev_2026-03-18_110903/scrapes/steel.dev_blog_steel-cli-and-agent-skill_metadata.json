@@ -1,0 +1,89 @@
+{
+  "url": "https://steel.dev/blog/steel-cli-and-agent-skill",
+  "title": "Introducing Steel CLI v0.2.0: Browser Automation Built for Agents - Steel | Open-source Headless Browser API",
+  "meta_description": "Steel is an open-source browser API purpose-built for AI agents.",
+  "headings": [
+    "h1: Introducing Steel CLI v0.2.0: Browser Automation Built for Agents",
+    "h1: Introducing Steel CLI v0.2.0: Browser Automation Built for Agents",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h2: TL;DR",
+    "h2: What this actually does",
+    "h2: SKILL.md: A contract, not a prompt",
+    "h2: What the steel-browser skill handles",
+    "h2: The new Steel Browser CLI workflow",
+    "h2: Get started",
+    "h2: Install the skill",
+    "h2: Where this helps",
+    "h2: Give your agent a real browser",
+    "h2: Ready to Build with Steel?",
+    "h3: Anti-bot and CAPTCHA flow",
+    "h3: Session lifecycle, cloud or local",
+    "h3: Passthrough commands for agent browser actions",
+    "h3: Local runtime now lives understeel dev",
+    "h3: Ready to",
+    "h3: Build with Steel?"
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "logo": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png",
+      "description": "Open-source browser API purpose-built for AI agents.",
+      "sameAs": [
+        "https://x.com/steeldotdev",
+        "https://github.com/steel-dev",
+        "https://discord.gg/steel-dev"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Introducing Steel CLI v0.2.0: Browser Automation Built for Agents",
+      "description": "Today we are launching the Steel Browser CLI and the steel-browser skill so agents can run browser workflows and return clear outcomes with markdown, screenshots, or PDFs.",
+      "image": "https://framerusercontent.com/images/hZzTsRbVi2sC60ADmowjshFTw.png?lossless=1&amp;width=1420&amp;height=800",
+      "datePublished": "2026-03-03T00:00:00.000Z",
+      "dateModified": "2026-03-03T00:00:00.000Z",
+      "url": "https://steel.dev/blog/steel-cli-and-agent-skill",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://steel.dev/blog/steel-cli-and-agent-skill"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Hussien Hussien"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "description": "Cloud browser infrastructure for AI agents. Open-source browser API with managed sessions, anti-bot stealth, and session persistence.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "url": "https://steel.dev/"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://steel.dev/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ],
+  "link_count": 30,
+  "status_code": 200
+}

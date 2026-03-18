@@ -1,0 +1,55 @@
+{
+  "url": "https://steel.dev/blog/remote-browser-benchmark",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.62,
+    "overall_score": 0.101,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Page speed signals are strong (1.0), which can support crawl efficiency and user experience for AI-driven retrieval.",
+    "The topic is narrowly focused on a specific benchmark, giving the page some inherent topical relevance and potential uniqueness (0.62).",
+    "Trustworthiness is moderate (0.4), suggesting there is at least some baseline credibility to build on for AI citation models."
+  ],
+  "weaknesses": [
+    "No citations, statistics, or quoted sources are present, eliminating the highest-impact signals for GEO visibility.",
+    "Content depth, readability, expertise signals, and topical authority are all effectively absent, making the page weak for answer generation and citation.",
+    "Semantic HTML, structured data, metadata freshness, and internal linking are missing, reducing machine interpretability and discoverability.",
+    "Overall GEO score is extremely low (0.095) with only 1 passing pillar, indicating the page is far below the threshold for competitive AI search visibility."
+  ],
+  "opportunities": [
+    "Add cited statistics, benchmark results, and direct quotes from experts or primary sources to materially improve AI citation potential.",
+    "Expand the page into a well-structured, readable benchmark summary with headings, definitions, methodology, findings, and key takeaways.",
+    "Implement semantic HTML and structured data (Article, BreadcrumbList, FAQ) to improve parsing and entity understanding.",
+    "Strengthen authority with author bios, methodology details, source links, and internal links to related benchmarking or remote browser content.",
+    "Add freshness signals by updating the benchmark date, last-modified date, and a changelog or experiment notes section."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "remote browser benchmark",
+    "best remote browser for automation",
+    "remote browser performance comparison",
+    "browser automation benchmark results",
+    "remote browser latency and speed test",
+    "how to benchmark remote browsers",
+    "remote browser infrastructure comparison",
+    "browser as a service benchmark",
+    "headless browser vs remote browser benchmark",
+    "steel.dev remote browser benchmark"
+  ]
+}

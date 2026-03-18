@@ -1,0 +1,55 @@
+## Steel Brand Assets
+
+### Steel Brand Assets
+
+![](https://framerusercontent.com/images/nEyEWIeqx6WEFi4gONxXN5Yes.png?width=3960&height=3012)
+
+A COMPELLING GUIDE ON USING STEEL ASSETS IN YOUR BLOGS OR IMAGERY
+
+A COMPELLING GUIDE ON USING STEEL ASSETS IN YOUR BLOGS OR IMAGERY
+
+UPDATED  
+SEP 2025
+
+A COMPELLING GUIDE ON USING STEEL ASSETS IN YOUR BLOGS OR IMAGERY
+
+A COMPELLING GUIDE ON USING STEEL ASSETS IN YOUR BLOGS OR IMAGERY
+
+SWITCH TO DESKTOP TO COPY ASSETS  
+UPDATED SEP 2025
+
+A COMPELLING GUIDE ON USING STEEL ASSETS IN YOUR BLOGS OR IMAGERY
+
+SWITCH TO DESKTOP  
+FOR THE ABILITY TO COPY ASSETS
+
+UPDATED  
+SEP 2025
+
+#### Logo and
+
+#### Wordmark
+
+STEEL LOGO SVG
+
+Copy SVG
+
+STEEL FULL LOGOMARK SVG
+
+Copy SVG
+
+LOGOS MUST HAVE AT LEAST \[+\] 32 PX OF SPACE AROUND THEM #### Color #### Palette ![](https://framerusercontent.com/images/iycNz15r67zsf0lRD4VouM8VjS0.png?width=3200&height=640) ![](https://framerusercontent.com/images/iycNz15r67zsf0lRD4VouM8VjS0.png?width=3200&height=640)
+
+STEEL YELLOW (#F5D90A)
+
+Copy Hex
+
+AVOID USING LIGHT COLORS ON LIGHT BACKGROUNDS AND VICE VERSA.
+
+#### Product
+
+#### Showcase
+
+COMING SOON.
+
+![](https://framerusercontent.com/images/Emrj0eYrLCWd7h32BdFpiQWuY.jpg?width=5712&height=4284)

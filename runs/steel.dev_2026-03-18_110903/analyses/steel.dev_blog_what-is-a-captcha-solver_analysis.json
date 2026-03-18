@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/blog/what-is-a-captcha-solver",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0631,
+    "citation_density": 0.565,
+    "statistical_evidence": 0.0586,
+    "expertise_signals": 0.0,
+    "readability": 0.3333,
+    "topical_authority": 0.8779,
+    "content_freshness": 0.85,
+    "multimedia_integration": 0.1,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.46,
+    "overall_score": 0.4581,
+    "pillar_count": 6
+  },
+  "strengths": [
+    "Metadata freshness is enabled, which helps AI systems prefer current, recently maintained pages.",
+    "Structured data is present, improving machine readability and entity extraction for search systems.",
+    "Topical authority is strong, giving the page a solid relevance signal around the captcha solver topic.",
+    "Citation density is relatively high, which can support answer confidence and factual grounding.",
+    "Mobile friendliness is excellent, reducing usability friction for AI-cited sources on mobile-first crawlers."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, making it harder for AI systems to understand page structure and section hierarchy.",
+    "Content depth is very low, limiting the page’s ability to answer related sub-questions in detail.",
+    "Statistical evidence is weak, reducing the page’s credibility and citation value for AI search.",
+    "Expertise signals are absent, which hurts trust and E-E-A-T-style visibility.",
+    "Internal linking is missing, reducing contextual authority and discoverability across the site."
+  ],
+  "opportunities": [
+    "Add expert authorship, bios, and editorial review notes to strengthen trust and expertise signals.",
+    "Expand the page with deeper explanations, use cases, risks, FAQs, and comparison sections to improve content depth.",
+    "Incorporate concrete statistics, quotes, and cited claims from authoritative sources to boost AI citation likelihood.",
+    "Refactor the page with semantic HTML headings, lists, and schema-aligned sections to improve machine parsing.",
+    "Add internal links to related security, automation, and CAPTCHA articles, and include helpful visuals or diagrams to improve usability and topical context."
+  ],
+  "ai_visibility_score": 46.0,
+  "competitor_queries": [
+    "what is a captcha solver",
+    "how does a captcha solver work",
+    "best captcha solver tools",
+    "captcha solver for web scraping",
+    "how to bypass captcha when scraping websites",
+    "what is captcha solving software",
+    "automated captcha solving for bots",
+    "captcha solver API explained",
+    "is using a captcha solver legal",
+    "how websites detect captcha solver bots"
+  ]
+}

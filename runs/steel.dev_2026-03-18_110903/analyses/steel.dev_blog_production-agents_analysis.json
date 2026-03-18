@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/production-agents",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.56,
+    "overall_score": 0.098,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "The page has a clear, narrowly focused topic ('production agents'), which can support topical relevance when fully developed.",
+    "Page speed signals are strong, which helps crawl efficiency and user experience.",
+    "The content appears somewhat unique (uniqueness 0.56), suggesting at least some original perspective rather than purely generic text.",
+    "Trustworthiness is moderate (0.4), giving a baseline to build on with clearer sourcing and author signals."
+  ],
+  "weaknesses": [
+    "Overall GEO performance is extremely low (0.095) with only 1 passing pillar, so AI systems have very little authoritative material to extract.",
+    "There is no structured data or semantic HTML, making it harder for AI crawlers to identify entities, sections, and key takeaways.",
+    "Citation density, statistical evidence, and expertise signals are all at zero, which severely weakens answerability and credibility.",
+    "Readability and content depth are effectively absent, limiting snippet extraction and reducing the chance of being cited by AI systems.",
+    "Internal linking, multimedia integration, and mobile friendliness are all missing, reducing contextual signals and content discoverability."
+  ],
+  "opportunities": [
+    "Add sourced citations, statistics, and expert quotes throughout the article to materially improve GEO visibility and credibility.",
+    "Rebuild the page structure with semantic HTML, descriptive headings, and schema markup to help AI parsers understand the content.",
+    "Expand the article into a deeper, more comprehensive guide with concrete examples, workflows, and production-ready recommendations.",
+    "Improve readability with shorter sections, clearer summaries, and direct answer-first paragraphs optimized for AI extraction.",
+    "Strengthen trust signals by adding author credentials, publication/update dates, related internal links, and supporting media such as diagrams or code snippets."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "production AI agents best practices",
+    "how to build production agents",
+    "deploying AI agents in production",
+    "production-ready agent architecture",
+    "monitoring and evaluating AI agents in production",
+    "reliable autonomous agents for enterprise use",
+    "LLM agent tooling and orchestration for production",
+    "agent observability and guardrails",
+    "building scalable AI agents",
+    "production agent patterns and pitfalls"
+  ]
+}

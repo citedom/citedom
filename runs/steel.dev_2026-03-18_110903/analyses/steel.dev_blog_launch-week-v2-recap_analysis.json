@@ -1,0 +1,56 @@
+{
+  "url": "https://steel.dev/blog/launch-week-v2-recap",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.55,
+    "overall_score": 0.0975,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Unique recap-style topic that can support first-hand product/company updates and fresh news intent",
+    "Some trustworthiness is present (0.4), suggesting the page may already have recognizable brand context",
+    "Page speed signals are strong (1.0), which supports crawlability and user experience",
+    "Content freshness has some signal (0.2), giving a starting point for recency-focused optimization"
+  ],
+  "weaknesses": [
+    "No passing technical/content pillars beyond page speed, so AI systems have very little structured evidence to extract",
+    "Missing semantic HTML and structured data, reducing machine readability and entity extraction",
+    "Zero citation density, statistical evidence, and expertise signals, which weakens credibility for AI answers",
+    "No readability, content depth, internal linking, or multimedia signals, limiting comprehension and topical reinforcement",
+    "Low overall score (0.095) and very low pillar count (1) indicate the page is far below GEO readiness"
+  ],
+  "opportunities": [
+    "Add concise citations, metrics, and concrete outcomes from Launch Week V2 to create quotable evidence and improve AI retrieval",
+    "Implement Article/BlogPosting structured data plus semantic headings, lists, and clear sectioning to improve parsing",
+    "Expand the recap with speaker quotes, product stats, timelines, and key takeaways to increase depth and fluency",
+    "Strengthen expertise and trust by naming contributors, linking to related updates, and adding author bios or company context",
+    "Add internal links to product pages and prior recap posts, and include a short summary block for fast AI extraction"
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "steel.dev launch week v2 recap",
+    "Steel.dev launch week v2 announcements",
+    "What did Steel.dev announce in launch week v2",
+    "Steel.dev blog launch week v2 recap summary",
+    "Steel.dev product updates launch week v2",
+    "Steel.dev recap of launch week v2 features",
+    "Steel.dev launch week v2 new features and improvements",
+    "Steel.dev latest blog launch week v2 recap",
+    "Steel.dev launch week recap blog"
+  ]
+}

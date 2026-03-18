@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/why-browser-agents-fail-in-production",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0879,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.162,
+    "expertise_signals": 0.0,
+    "readability": 0.4555,
+    "topical_authority": 0.6655,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.1,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.62,
+    "overall_score": 0.51,
+    "pillar_count": 7
+  },
+  "strengths": [
+    "Fresh metadata and content freshness are strong signals for timely AI retrieval and recency-based ranking.",
+    "Structured data is present, which can improve machine readability and entity extraction for search systems.",
+    "Citation density is high, giving the page some evidence-based credibility and quotable material for AI answers.",
+    "The topic appears reasonably authoritative and specific (topical_authority 0.6655), supporting query relevance."
+  ],
+  "weaknesses": [
+    "Very low content depth (0.0879) limits the page's ability to answer nuanced prompts or support follow-up questions.",
+    "Semantic HTML is missing, reducing extractability of headings, sections, and key claims for AI systems.",
+    "Expertise signals are absent, weakening trust and reducing confidence in the page as a source.",
+    "Internal linking is missing, which hurts topical clustering and contextual reinforcement across related pages.",
+    "Readability is middling (0.4555), suggesting the prose may be harder for models to parse and summarize cleanly."
+  ],
+  "opportunities": [
+    "Expand the article with deeper explanations, concrete examples, and failure-mode breakdowns to improve content depth and answer completeness.",
+    "Add clear semantic structure (H1/H2/H3, lists, tables, callouts) and ensure key claims are isolated in machine-readable sections.",
+    "Introduce expert bylines, author credentials, and evidence-backed references/statistics to strengthen expertise and trustworthiness.",
+    "Add internal links to related guides, case studies, and product pages to build topical authority and contextual relevance.",
+    "Improve readability by shortening sentences, using direct language, and converting dense passages into concise takeaways and summaries."
+  ],
+  "ai_visibility_score": 50.4,
+  "competitor_queries": [
+    "why browser agents fail in production",
+    "browser agents production failure causes",
+    "common reasons browser automation fails in production",
+    "how to make browser agents reliable in production",
+    "browser agent reliability issues and fixes",
+    "why AI browser agents break on real websites",
+    "production challenges for browser-based AI agents",
+    "browser agents vs web automation in production",
+    "best practices for deploying browser agents at scale",
+    "how to debug browser agent failures in production"
+  ]
+}

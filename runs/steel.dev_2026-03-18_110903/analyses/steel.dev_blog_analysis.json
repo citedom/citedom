@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/blog",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0847,
+    "citation_density": 0.2778,
+    "statistical_evidence": 0.1063,
+    "expertise_signals": 0.0,
+    "readability": 0.6236,
+    "topical_authority": 0.9832,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.42,
+    "overall_score": 0.4672,
+    "pillar_count": 6
+  },
+  "strengths": [
+    "Strong topical authority for browser automation and agent reliability, with a highly focused blog niche that matches likely AI search queries.",
+    "Fresh content signals are strong, indicating the page is actively maintained and more likely to be surfaced for current topics.",
+    "Structured data is present, which can improve entity understanding and result eligibility for AI systems.",
+    "Citation density is relatively high, giving the page some external evidence and credibility cues.",
+    "Mobile friendliness is strong, supporting accessibility and crawl usability for AI search systems."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, reducing machine interpretability of headings, sections, and content hierarchy.",
+    "Content depth is very low for a blog index page, offering limited context for AI systems to extract summaries and entity relationships.",
+    "Expertise signals are absent, with no visible author, credentials, or editorial provenance to establish trust.",
+    "Internal linking is absent, limiting crawl paths and topic clustering across related posts.",
+    "Overall trustworthiness and uniqueness are weak, which can make the page look templated or duplicate-like rather than authoritative."
+  ],
+  "opportunities": [
+    "Add semantic HTML structure with a single clear H1, properly nested headings, article cards, and descriptive link text for each post.",
+    "Expand index-page copy with a concise editorial intro, topic summary, and keyword-rich but natural descriptions of the blog’s themes.",
+    "Add author bios, publication dates, review notes, and editorial standards to strengthen E-E-A-T and trust signals.",
+    "Increase internal linking to cornerstone posts, related articles, category pages, and product pages to build topical clusters and crawlability.",
+    "Embed richer citations, statistics, and quote snippets in article previews or summaries to improve AI retrieval and citation likelihood."
+  ],
+  "ai_visibility_score": 47.1,
+  "competitor_queries": [
+    "why browser agents fail in production",
+    "browser automation production reliability challenges",
+    "headless browser automation best practices",
+    "top headless browser automations that work",
+    "browser agents concurrency resumable execution reviewable execution",
+    "retries state handling debugging headless browser automation",
+    "browser control commodity reliable browser agents",
+    "production browser agent architecture",
+    "how to build reliable browser automation at scale",
+    "Steel blog browser agents and headless browser automation"
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "url": "https://steel.dev/blog/happy-path-for-automating-the-web-with-steel",
+  "title": "Happy Path for Automating the Web with Steel - Steel | Open-source Headless Browser API",
+  "meta_description": "Steel is an open-source browser API purpose-built for AI agents.",
+  "headings": [
+    "h1: Happy Path for Automating the Web with Steel",
+    "h1: Happy Path for Automating the Web with Steel",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h2: Step 1: Get Your Steel API Key",
+    "h2: Step 2: Set Up Your Project",
+    "h2: Step 3: Store Your API Key",
+    "h2: Step 4: Write the Automation Script",
+    "h2: Step 5: Run Your Automation",
+    "h2: What's Next?",
+    "h2: The Bottom Line",
+    "h2: Need Help?",
+    "h2: Ready to Build with Steel?",
+    "h3: The Setup",
+    "h3: Starting a Session",
+    "h3: Connecting Puppeteer to Your Cloud Browser",
+    "h3: Opening a Page and Navigating",
+    "h3: Extracting Data",
+    "h3: Closing the Session",
+    "h3: Ready to",
+    "h3: Build with Steel?"
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "logo": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png",
+      "description": "Open-source browser API purpose-built for AI agents.",
+      "sameAs": [
+        "https://x.com/steeldotdev",
+        "https://github.com/steel-dev",
+        "https://discord.gg/steel-dev"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Happy Path for Automating the Web with Steel",
+      "description": "Automate real web workflows fast with Steel’s managed cloud Chrome sessions. Create a session, connect Puppeteer, run steps, extract data, and release reliably.",
+      "image": "https://framerusercontent.com/images/qxNxSxM8Qo4pte0Apkz8a9k3c.png?lossless=1&amp;width=1420&amp;height=800",
+      "datePublished": "2026-02-24T00:00:00.000Z",
+      "dateModified": "2026-02-24T00:00:00.000Z",
+      "url": "https://steel.dev/blog/happy-path-for-automating-the-web-with-steel",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://steel.dev/blog/happy-path-for-automating-the-web-with-steel"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nikola Balic"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "description": "Cloud browser infrastructure for AI agents. Open-source browser API with managed sessions, anti-bot stealth, and session persistence.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "url": "https://steel.dev/"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://steel.dev/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ],
+  "link_count": 30,
+  "status_code": 200
+}

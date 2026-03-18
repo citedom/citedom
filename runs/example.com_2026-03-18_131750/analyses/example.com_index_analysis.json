@@ -1,0 +1,57 @@
+{
+  "url": "https://example.com",
+  "domain": "example.com",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.9227,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.4042,
+    "topical_authority": 0.0563,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.01,
+    "overall_score": 0.2814,
+    "pillar_count": 4
+  },
+  "strengths": [
+    "Concise, focused content makes the page easy for AI systems to classify as a documentation/example page.",
+    "Includes an outbound link to IANA, which adds a small trust and source-citation signal.",
+    "High mobile-friendliness and page-speed signals support crawlability and user experience.",
+    "The page’s simplicity reduces ambiguity, making the topic straightforward to interpret."
+  ],
+  "weaknesses": [
+    "No semantic HTML or structured data, limiting machine-readable understanding and rich result eligibility.",
+    "Almost no unique content, so topical authority and uniqueness are extremely weak.",
+    "Missing statistical evidence, expert signals, and substantive citations, which hurts AI-generated answer confidence.",
+    "Low readability score suggests the text is not well optimized for fluent extraction or summarization.",
+    "No internal links, multimedia, or metadata freshness signals to reinforce context and recency."
+  ],
+  "opportunities": [
+    "Add semantic HTML structure (H1/H2, lists, descriptive anchors) and schema markup to improve machine readability.",
+    "Expand the page with original explanatory content, examples, and FAQs to build topical authority and uniqueness.",
+    "Include authoritative citations, statistics, and quoted expert commentary, since these tend to produce the largest GEO gains.",
+    "Improve readability by shortening sentences, clarifying intent, and adding summary blocks or key takeaways.",
+    "Add metadata updates, internal links to related resources, and light multimedia to strengthen freshness and contextual relevance."
+  ],
+  "ai_visibility_score": 30.6,
+  "competitor_queries": [
+    "What is example.com used for",
+    "example.com domain purpose",
+    "why does example.com exist",
+    "example.com documentation example domain",
+    "IANA example domain information",
+    "what is the example domain on the internet",
+    "can I use example.com in documentation",
+    "example.com avoid use in operations",
+    "official example.com domain description",
+    "iana example domain"
+  ]
+}

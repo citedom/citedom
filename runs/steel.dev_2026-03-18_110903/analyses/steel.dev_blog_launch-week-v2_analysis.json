@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/launch-week-v2",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.52,
+    "overall_score": 0.096,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Page speed signals are strong, which supports crawlability and user experience",
+    "The page shows some trustworthiness signals, giving a foundation for credibility",
+    "Uniqueness is moderate, suggesting the topic may not be fully duplicated across the site",
+    "Content freshness is present at a low level, indicating at least some recent update activity"
+  ],
+  "weaknesses": [
+    "No semantic HTML, which limits machine parsing and content understanding",
+    "No structured data, reducing eligibility for rich interpretation by AI systems",
+    "Zero citation density and statistical evidence, making claims harder to trust or reuse in answers",
+    "No expertise signals, readability, multimedia, or internal linking, all of which weaken AI visibility",
+    "Extremely low overall GEO score and only 1 passing pillar indicate broad optimization gaps"
+  ],
+  "opportunities": [
+    "Add expert-authored, citation-backed sections with quotes, statistics, and source links to boost retrievability",
+    "Rebuild the page with semantic HTML and structured data such as Article, FAQ, or Breadcrumb markup",
+    "Improve readability with clear headings, concise paragraphs, summaries, and scannable key takeaways",
+    "Strengthen topical authority by adding related internal links, supporting context, and a content cluster around the launch topic",
+    "Refresh the page with explicit dates, change logs, and updated insights to improve freshness and trust"
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel.dev Launch Week v2 announcement",
+    "Steel Launch Week v2 new features",
+    "Steel.dev blog launch week v2",
+    "What is included in Steel Launch Week v2",
+    "Steel.dev product updates launch week v2",
+    "Steel.dev browser automation updates",
+    "Steel.dev launch week v2 release notes",
+    "Steel.dev AI browser automation platform updates",
+    "Steel.dev company launch week v2 highlights",
+    "Steel.dev v2 launch week blog post"
+  ]
+}

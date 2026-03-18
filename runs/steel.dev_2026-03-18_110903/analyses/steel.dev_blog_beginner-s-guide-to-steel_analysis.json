@@ -1,0 +1,56 @@
+{
+  "url": "https://steel.dev/blog/beginner-s-guide-to-steel",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.41,
+    "overall_score": 0.0905,
+    "pillar_count": 1
+  },
+  "strengths": [
+    "Fast page performance signaled by a perfect page_speed_signals score, which helps crawl efficiency and user experience.",
+    "Some baseline trustworthiness is present (0.4), giving the page a starting point for AI systems to interpret it as credible.",
+    "The page has a modest level of uniqueness (0.41), suggesting the topic is not entirely generic and could be differentiated further."
+  ],
+  "weaknesses": [
+    "No citation density or statistical evidence, which removes the strongest GEO signal for AI answer engines.",
+    "Missing semantic HTML and structured data, making it harder for AI systems to parse entities, hierarchy, and page purpose.",
+    "Near-zero content depth, readability, expertise signals, and topical authority, so the page lacks substantive answer value.",
+    "No internal linking or multimedia integration, reducing contextual support and discoverability across the site.",
+    "Very low overall GEO score (0.095) and only 1 passing pillar, indicating broad optimization gaps across most ranking signals."
+  ],
+  "opportunities": [
+    "Add authoritative citations, statistics, and direct quotes from credible sources to materially improve AI visibility and answer-worthiness.",
+    "Expand the page into a comprehensive guide with clear headings, step-by-step explanations, FAQs, and comparison sections to raise content depth and topical authority.",
+    "Implement semantic HTML plus schema markup (Article, FAQPage, BreadcrumbList, and relevant product/service schema) to improve machine understanding.",
+    "Improve readability with shorter paragraphs, bullet points, plain-language summaries, and definitions of key terms to boost fluency.",
+    "Strengthen trust and expertise by adding author credentials, update dates, source references, and internal links to related Steel documentation or guides."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel beginner's guide",
+    "What is Steel.dev used for",
+    "How to get started with Steel browser automation",
+    "Steel.dev tutorial for beginners",
+    "Steel browser automation platform overview",
+    "How to use Steel for web scraping and browser automation",
+    "Steel.dev setup guide",
+    "Beginner guide to Steel.dev API",
+    "Steel browser automation docs",
+    "What is Steel.dev in the context of AI agents"
+  ]
+}

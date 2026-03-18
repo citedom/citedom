@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/steel-cli-and-agent-skill",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0486,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.1123,
+    "expertise_signals": 0.0,
+    "readability": 0.671,
+    "topical_authority": 0.6583,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.4667,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.38,
+    "overall_score": 0.5186,
+    "pillar_count": 7
+  },
+  "strengths": [
+    "Fresh, time-stamped blog post with explicit launch framing and current date signals content freshness.",
+    "Clear topical focus on browser automation for agents, with strong semantic relevance to AI/agent workflows.",
+    "Structured data is present, which helps machine interpretation and entity extraction.",
+    "Includes concrete feature bullets and workflow details (CLI commands, session state, screenshots/PDFs), giving AI systems useful task-specific context."
+  ],
+  "weaknesses": [
+    "Very limited content depth relative to the topic, reducing the amount of extractable evidence for AI answers.",
+    "Low statistical evidence and no citations or external references in the visible text, missing high-impact GEO signals.",
+    "No expertise or author credential signals beyond a name, weakening trust and authority.",
+    "Missing semantic HTML and internal links, which hurts crawlability and topical clustering.",
+    "Low uniqueness and trustworthiness indicators suggest the page may be too promotional or too similar to other launch posts."
+  ],
+  "opportunities": [
+    "Add cited benchmarks, usage statistics, and third-party references about agent browser reliability, CAPTCHAs, or automation performance to raise AI citation value.",
+    "Include a short expert quote, author bio, or team credentials tied to browser automation/agent tooling to strengthen expertise and trust.",
+    "Expand the post with a deeper use-case walkthrough, example outputs, and comparison to alternative approaches to improve content depth and uniqueness.",
+    "Improve semantic structure with proper headings, lists, schema, and internal links to related docs/blog posts for better AI parsing and topical authority.",
+    "Add concrete before/after examples, screenshots with descriptive alt text, and a summary table of features and limitations to increase fluency and extractability."
+  ],
+  "ai_visibility_score": 52.5,
+  "competitor_queries": [
+    "Steel CLI v0.2.0 browser automation for agents",
+    "steel-browser skill for autonomous web tasks",
+    "agent browser automation with CAPTCHA solving and proxies",
+    "SKILL.md contract for agent tools and workflows",
+    "how to use Steel CLI for web automation",
+    "browser automation built for agents login dynamic content session state",
+    "agent experience AX browser automation tools",
+    "Steel CLI open snapshot click fill type wait commands",
+    "background browser sessions in parallel with Steel CLI",
+    "Steel browser skill structured outcomes screenshots PDFs"
+  ]
+}

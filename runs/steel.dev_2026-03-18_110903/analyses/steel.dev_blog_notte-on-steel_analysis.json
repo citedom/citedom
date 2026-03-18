@@ -1,0 +1,56 @@
+{
+  "url": "https://steel.dev/blog/notte-on-steel",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.52,
+    "overall_score": 0.096,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Fast page speed signal (1.0) provides a strong technical baseline for AI crawlers and users.",
+    "Some degree of trustworthiness (0.4) suggests at least limited credible framing or source context.",
+    "Content uniqueness is moderate (0.52), which may reduce direct duplication and help distinguish the page from generic summaries."
+  ],
+  "weaknesses": [
+    "No semantic HTML or structured data, making it harder for AI systems to parse entities, relationships, and article meaning.",
+    "Zero citation density and statistical evidence, which severely limits answerability and reduces the page’s chance of being quoted by AI search.",
+    "No content depth, readability, expertise signals, or topical authority, leaving the page too thin to rank as an authoritative source.",
+    "Very low freshness signals and no metadata freshness, so the page may appear stale or insufficiently maintained.",
+    "No internal linking, multimedia integration, or mobile friendliness signals, reducing discoverability and engagement across surfaces."
+  ],
+  "opportunities": [
+    "Add authoritative citations, direct quotes, and specific statistics to improve AI extractability and credibility.",
+    "Rebuild the page with semantic HTML and structured data (Article/BlogPosting, author, datePublished, citation schema where relevant).",
+    "Expand the content into a comprehensive, clearly organized explainer with headings, definitions, and entity-rich context to raise depth and topical authority.",
+    "Improve fluency and readability with concise paragraphs, clear transitions, and scannable formatting to boost comprehension for both humans and AI systems.",
+    "Add internal links to related Steel and Notte pages, plus updated timestamps and author/expert bios to strengthen freshness and expertise signals."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Notte on Steel blog post",
+    "What is Notte on Steel",
+    "Notte browser automation on Steel",
+    "Steel.dev Notte integration",
+    "Notte and Steel platform announcement",
+    "how to use Notte with Steel",
+    "Notte on Steel blog",
+    "Steel.dev Notte tutorial",
+    "browser automation with Notte and Steel",
+    "Notte Steel Dev"
+  ]
+}

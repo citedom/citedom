@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/webrtc",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.56,
+    "overall_score": 0.098,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Page speed signals are strong (1.0), which supports crawl efficiency and a better user experience for AI retrieval systems.",
+    "Content appears somewhat unique (0.56), giving it a modest differentiation signal versus generic WebRTC pages.",
+    "Trustworthiness is not zero (0.4), suggesting there may be some baseline credibility elements already present.",
+    "The topic is narrowly focused on WebRTC, which can support topical specificity if expanded with depth and evidence."
+  ],
+  "weaknesses": [
+    "Overall GEO-16 performance is extremely weak (0.095) with only 1 passing pillar, limiting AI search visibility.",
+    "No structured data, semantic HTML, or metadata freshness signals are present, reducing machine readability and extractability.",
+    "Citation density, statistical evidence, expertise signals, and content depth are all effectively absent, which severely weakens answerability and authority.",
+    "Readability and internal linking are at 0.0, making the page harder for both users and AI systems to understand and contextualize.",
+    "Mobile friendliness, multimedia integration, and topical authority are missing, which reduces competitiveness in AI search results."
+  ],
+  "opportunities": [
+    "Add authoritative citations, recent statistics, and direct quotes to improve GEO performance substantially, especially for AI-generated answers.",
+    "Rewrite the page with clear semantic HTML structure, descriptive headings, and concise Q&A-style sections to improve machine parsing and fluency.",
+    "Implement schema markup such as Article, FAQPage, and Organization to strengthen structured data and entity understanding.",
+    "Expand the content with practical WebRTC examples, benchmarks, and expert commentary to raise depth, expertise, and topical authority.",
+    "Create internal links to related WebRTC and real-time communication content, and refresh metadata to improve discoverability and freshness."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "What is WebRTC and how does it work?",
+    "WebRTC vs WebSocket for real-time communication",
+    "How to use WebRTC for low-latency streaming",
+    "WebRTC architecture overview for developers",
+    "Best practices for building a WebRTC application",
+    "How to reduce latency in WebRTC video streaming",
+    "WebRTC signaling server explained",
+    "WebRTC in browser to browser communication",
+    "WebRTC tutorial for live audio and video chat",
+    "WebRTC use cases for real-time collaboration"
+  ]
+}

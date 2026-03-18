@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/launch-week",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0267,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.6863,
+    "expertise_signals": 0.0,
+    "readability": 0.6707,
+    "topical_authority": 0.1918,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.5053,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.8,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.36,
+    "overall_score": 0.5502,
+    "pillar_count": 9
+  },
+  "strengths": [
+    "Strong freshness signals: the page is tied to specific launch dates and recent updates, which helps AI systems recognize timely content.",
+    "Structured data is present, giving search engines clearer page context and better entity/page understanding.",
+    "High citation density and links to Docs/X provide external and internal reference points that can support retrieval and verification.",
+    "Good readability score and concise launch-format copy make the content easy for AI systems to summarize.",
+    "Mobile friendliness and solid page speed signals reduce technical friction for crawling and rendering."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, which can limit machine parsing of headings, sections, and feature groupings.",
+    "Content depth is extremely thin, providing little detail beyond short feature blurbs and reducing answerability.",
+    "Expertise signals are absent, so the page lacks authoritativeness cues such as named experts, product leads, or quotes.",
+    "Topical authority and uniqueness are low, making it harder for the page to stand out or rank for agent/browser automation queries.",
+    "Trustworthiness is modest, with little supporting evidence, testimonials, or concrete proof beyond marketing claims."
+  ],
+  "opportunities": [
+    "Add richer explanatory sections for each launch item, including use cases, technical details, and who benefits most.",
+    "Insert quotes, statistics, and quantified outcomes for each feature; these are high-impact GEO elements for AI visibility.",
+    "Improve semantic markup with proper H1/H2/H3 structure, feature lists, and accessible alt text for images.",
+    "Add expertise and trust signals such as named authors, product team commentary, changelog references, and customer proof.",
+    "Strengthen internal linking to relevant docs, product pages, and adjacent launch posts to build topical authority around browser automation and agent tooling."
+  ],
+  "ai_visibility_score": 55.7,
+  "competitor_queries": [
+    "Steel Launch Week v2 persistent browser identities for agents",
+    "Steel Agent Logs feature launch week 2025",
+    "Steel mobile mode browser sessions mobile user agent viewport",
+    "Steel headful browser sessions WebRTC streaming recordings",
+    "Steel session concurrency upgrades doubled concurrent sessions all plans",
+    "Steel launch week v2 October 2025 browser automation features",
+    "how to persist browser identities for AI agents Steel",
+    "what are Agent Logs in Steel",
+    "headful browser support and recordings in Steel",
+    "Steel launch week 5 launches agent browser platform"
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "url": "https://steel.dev/",
+  "domain": "steel.dev",
+  "generated_at": "2026-03-18T11:13:57.338606+00:00",
+  "executive_summary": "Across 28 pages analyzed, steel.dev shows low current readiness for AI search engines such as ChatGPT, Perplexity, and Google AI Overviews, with an AI Visibility Score of just 24.2/100 despite strong technical foundations including fast page speed, metadata freshness, and structured data. The main constraint is trust and answer quality: the site has near-zero content depth, citations, statistics, expertise signals, internal linking, and semantic structure, which leaves AI systems with little authoritative material to retrieve, summarize, or cite. The highest-impact next steps are to publish deeper expert-authored content, add verifiable citations and quantitative evidence, strengthen semantic HTML and internal links, and rewrite key pages for clearer readability and fluency; GEO research shows citations/statistics can improve visibility by 30–40%, while better fluency can lift performance by 15–30%. As a practical benchmark, steel.dev should aim to raise its GEO-16 profile to at least 0.70 across 12+ optimization pillars to become consistently competitive in AI-driven search.",
+  "ai_visibility_score": 24.2,
+  "geo16_score": 0.261,
+  "geo16_pillar_count": 16,
+  "geo16_details": {
+    "metadata_freshness": 0.357,
+    "semantic_html": 0.0,
+    "structured_data": 0.357,
+    "content_depth": 0.025,
+    "citation_density": 0.266,
+    "statistical_evidence": 0.091,
+    "expertise_signals": 0.0,
+    "readability": 0.184,
+    "topical_authority": 0.28,
+    "content_freshness": 0.48,
+    "multimedia_integration": 0.049,
+    "internal_linking": 0.018,
+    "mobile_friendliness": 0.357,
+    "page_speed_signals": 0.814,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.496
+  },
+  "strengths": [
+    "Metadata freshness is enabled, which helps AI systems prefer current, recently maintained pages.",
+    "Content freshness is present at a low level (0.2), indicating the page may not be completely stale.",
+    "Very fast page speed signal (1.0), which supports crawl efficiency and user experience.",
+    "Clear comparison-topic intent from the URL suggests the page can satisfy high-intent navigational and evaluation queries.",
+    "Structured data is present, giving search engines clearer page context and better entity/page understanding."
+  ],
+  "weaknesses": [
+    "Zero content depth, citation density, statistical evidence, and expertise signals, leaving little evidence for AI systems to trust",
+    "Expertise signals are absent, which weakens trust for a brand-assets reference page.",
+    "Content depth is very low, limiting the page’s ability to answer related sub-questions in detail.",
+    "Weak semantic HTML and zero internal linking reduce crawl clarity and contextual understanding for AI systems.",
+    "Readability is low, which can reduce fluency and make the content harder for AI systems to summarize accurately."
+  ],
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "Citations & References",
+      "title": "Add authoritative citations",
+      "description": "Include inline citations to peer-reviewed studies, official statistics, and recognized authorities. Pages with strong citation density see 30-40% visibility improvements in generative engine results.",
+      "expected_impact": "30-40% visibility improvement",
+      "research_basis": "GEO paper (arXiv:2311.09735)"
+    },
+    {
+      "priority": "high",
+      "category": "Quantitative Content",
+      "title": "Add quantitative statistics",
+      "description": "Incorporate concrete numbers, percentages, and data points. Generative engines strongly favor content backed by quantitative evidence.",
+      "expected_impact": "30-40% visibility improvement",
+      "research_basis": "GEO paper (arXiv:2311.09735)"
+    },
+    {
+      "priority": "high",
+      "category": "Technical SEO",
+      "title": "Implement Schema.org markup",
+      "description": "Add JSON-LD structured data (Article, FAQPage, HowTo, Organization) so AI engines can parse entities and relationships directly.",
+      "expected_impact": "15-30% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "Technical SEO",
+      "title": "Use semantic HTML5 elements",
+      "description": "Replace generic <div> wrappers with <article>, <section>, <nav>, <aside>, and <header>/<footer> to communicate document structure to crawlers.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "Technical SEO",
+      "title": "Optimize meta tags and freshness signals",
+      "description": "Ensure accurate <title>, meta description, canonical URLs, and datePublished/dateModified in structured data so AI engines trust the recency.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "Content Quality",
+      "title": "Improve content fluency and readability",
+      "description": "Simplify sentence structure, use transition phrases, and target a Flesch-Kincaid grade level appropriate for the audience. Better fluency leads to higher source-level citation rates.",
+      "expected_impact": "15-30% visibility improvement",
+      "research_basis": "GEO paper (arXiv:2311.09735)"
+    },
+    {
+      "priority": "medium",
+      "category": "E-E-A-T Signals",
+      "title": "Add author attribution and credentials",
+      "description": "Display author bios, link to professional profiles, and reference first-hand experience. AI engines use expertise signals when selecting sources.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "Multimedia",
+      "title": "Add images with descriptive captions",
+      "description": "Include relevant images, diagrams, or infographics with detailed alt text and visible captions. Multimodal GEO research shows these significantly boost AI visibility.",
+      "expected_impact": "15-25% visibility improvement",
+      "research_basis": "Multimodal GEO paper (arXiv:2511.04080)"
+    }
+  ],
+  "competitor_insights": [],
+  "pages_analyzed": 28,
+  "site_type": "general",
+  "site_type_recommendations": [
+    "Add authoritative citations and sources",
+    "Include quantitative statistics and data",
+    "Improve content structure with clear headings",
+    "Add author attribution and expertise signals"
+  ]
+}

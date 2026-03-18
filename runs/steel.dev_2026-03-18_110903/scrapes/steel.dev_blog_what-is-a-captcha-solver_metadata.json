@@ -1,0 +1,89 @@
+{
+  "url": "https://steel.dev/blog/what-is-a-captcha-solver",
+  "title": "What is a CAPTCHA solver - Steel | Open-source Headless Browser API",
+  "meta_description": "Steel is an open-source browser API purpose-built for AI agents.",
+  "headings": [
+    "h1: What is a CAPTCHA solver",
+    "h1: What is a CAPTCHA solver",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h1: Ready to",
+    "h1: Build with Steel?",
+    "h2: What a CAPTCHA solver is",
+    "h2: What Steel says a CAPTCHA solver does",
+    "h2: How Steel handles CAPTCHAs inside a session",
+    "h2: Enable automatic solving in session creation",
+    "h2: Manual solve for fine control",
+    "h2: Works for x, not yet for y",
+    "h2: What to use with it",
+    "h2: Ready to Build with Steel?",
+    "h3: JavaScript (Node.js): Creating a Session with Captcha & Stealth Config",
+    "h3: Python: Creating a Session with Captcha & Stealth Configuration",
+    "h3: JavaScript (Node.js) – Async Session Creation with Captcha & Stealth Config",
+    "h3: Python – Session Creation with Captcha & Stealth Configuration",
+    "h3: JavaScript (Node.js) – Solving Captchas with Optional Parameters",
+    "h3: Python – Solving Captchas with Optional Arguments",
+    "h3: Ready to",
+    "h3: Build with Steel?"
+  ],
+  "structured_data": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "logo": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png",
+      "description": "Open-source browser API purpose-built for AI agents.",
+      "sameAs": [
+        "https://x.com/steeldotdev",
+        "https://github.com/steel-dev",
+        "https://discord.gg/steel-dev"
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "What is a CAPTCHA solver",
+      "description": "Learn what a CAPTCHA solver is, how Steel handles CAPTCHAs, supported services, setup patterns, and production limits before automating verification reliably.",
+      "image": "https://framerusercontent.com/images/FSACeMRLL0N1F32NKYhQ8xYuj0.png?lossless=1&amp;width=1420&amp;height=800",
+      "datePublished": "2025-12-27T00:00:00.000Z",
+      "dateModified": "2025-12-27T00:00:00.000Z",
+      "url": "https://steel.dev/blog/what-is-a-captcha-solver",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://steel.dev/blog/what-is-a-captcha-solver"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Nikola Balic"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://framerusercontent.com/images/ul8PLSs8LrMIGu8GNnw9ZapBp0.png"
+        }
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Steel",
+      "url": "https://steel.dev/",
+      "description": "Cloud browser infrastructure for AI agents. Open-source browser API with managed sessions, anti-bot stealth, and session persistence.",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Steel",
+        "url": "https://steel.dev/"
+      },
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://steel.dev/search?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+  ],
+  "link_count": 27,
+  "status_code": 200
+}

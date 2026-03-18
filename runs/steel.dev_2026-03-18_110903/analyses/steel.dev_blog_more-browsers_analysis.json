@@ -1,0 +1,56 @@
+{
+  "url": "https://steel.dev/blog/more-browsers",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.58,
+    "overall_score": 0.099,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Very fast page-speed signals (1.0), which can support crawl efficiency and user experience",
+    "Some content freshness present (0.2), indicating at least minimal recency compared with static pages",
+    "Moderate uniqueness (0.58) suggests the page may have some original angle rather than fully duplicated content"
+  ],
+  "weaknesses": [
+    "No semantic HTML, structured data, or metadata freshness, limiting machine readability and entity extraction",
+    "Zero content depth, citation density, statistical evidence, and expertise signals, leaving little evidence for AI systems to trust",
+    "Readability score is 0.0, indicating the content may be too sparse, poorly formatted, or unavailable to parse",
+    "No internal linking, multimedia integration, or mobile friendliness signals to reinforce context and engagement",
+    "Overall GEO score is extremely low (0.095) with only 1 passing pillar, making AI search visibility very weak"
+  ],
+  "opportunities": [
+    "Add a substantial, well-structured article with clear headings, short paragraphs, and direct answers to likely user questions",
+    "Insert authoritative citations, statistics, and quotes to improve AI retrieval and trust signals",
+    "Implement semantic HTML plus structured data (Article, FAQ, Organization, Breadcrumb) to improve entity understanding",
+    "Strengthen expertise and trustworthiness with author bios, sources, dates, and editorial review notes",
+    "Build internal links to related pages and add concise summaries or FAQ sections to improve topical authority and discoverability"
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "more browsers steel.dev blog",
+    "browser automation at scale",
+    "how to run multiple browsers in parallel for testing",
+    "what is browser fleet management",
+    "headless browser infrastructure for AI agents",
+    "scaling web automation across many browsers",
+    "browser orchestration for testing and scraping",
+    "how to manage browser sessions at scale",
+    "browser cloud for automated testing",
+    "best practices for running many browsers concurrently"
+  ]
+}

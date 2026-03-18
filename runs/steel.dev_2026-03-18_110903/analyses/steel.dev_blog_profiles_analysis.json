@@ -1,0 +1,55 @@
+{
+  "url": "https://steel.dev/blog/profiles",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.46,
+    "overall_score": 0.093,
+    "pillar_count": 1
+  },
+  "strengths": [
+    "Page speed signals are strong (1.0), which can support crawl efficiency and user experience.",
+    "The page has some baseline trustworthiness (0.4), indicating at least limited credibility signals are present.",
+    "Content freshness is not completely absent (0.2), suggesting there may be some recent update signal.",
+    "The URL is topic-specific (/blog/profiles), which may help with topical intent alignment."
+  ],
+  "weaknesses": [
+    "Most GEO-16 pillars are failing, with an extremely low overall score (0.095) and only 1 passing pillar.",
+    "No metadata freshness, semantic HTML, or structured data, limiting machine readability and rich-result eligibility.",
+    "Zero content depth, citation density, statistical evidence, and expertise signals severely weaken AI citation potential.",
+    "Readability, internal linking, multimedia integration, and mobile friendliness are all absent, reducing accessibility and engagement.",
+    "Low uniqueness (0.46) and weak trustworthiness (0.4) may cause the page to be overlooked or treated as thin content."
+  ],
+  "opportunities": [
+    "Add substantive, original content with clear subheadings, definitions, and use-case explanations to raise content depth and topical authority.",
+    "Insert authoritative citations, statistics, and quoted expert commentary to improve AI extractability and boost credibility.",
+    "Implement semantic HTML plus structured data (Article/BlogPosting/FAQ) to improve parsing and snippet selection.",
+    "Improve fluency and readability with short paragraphs, scannable bullets, and plain-language summaries for 15-30% GEO gains.",
+    "Strengthen trust and authority by adding author bios, updated timestamps, internal links to related resources, and relevant multimedia."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel.dev profiles blog post",
+    "what are browser profiles in steel.dev",
+    "how to use profiles in Steel.dev",
+    "Steel.dev profiles feature documentation",
+    "Steel.dev browser profiles persistent sessions",
+    "manage profiles in Steel.dev",
+    "Steel.dev profiles API",
+    "Steel.dev blog profiles"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/steel-node-sdk",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.46,
+    "overall_score": 0.093,
+    "pillar_count": 1
+  },
+  "strengths": [
+    "Page speed signals score is strong (1.0), which supports crawl efficiency and user experience.",
+    "The URL and topic are tightly focused on a specific product/topic, which can help topical relevance if content is expanded.",
+    "Trustworthiness is not zero (0.4), suggesting there may already be some baseline brand or page trust to build on.",
+    "Content freshness is present at a low level (0.2), indicating the page may not be completely stale."
+  ],
+  "weaknesses": [
+    "Very low overall GEO score (0.095) and only 1 passing pillar indicate the page is currently weak for AI search visibility.",
+    "No semantic HTML or structured data, limiting machine readability and extractability for AI systems.",
+    "No citations, statistics, or quotes, which removes some of the highest-value signals for GEO.",
+    "Content depth, readability, expertise signals, and topical authority are effectively absent or near zero.",
+    "Internal linking, multimedia, and mobile-friendliness scores are absent, reducing discoverability and engagement."
+  ],
+  "opportunities": [
+    "Add authoritative citations, statistics, and direct quotes to materially improve AI retrieval and answerability.",
+    "Rebuild the page with clear semantic HTML and relevant schema markup such as Article, Product, or SoftwareApplication.",
+    "Expand the content with deeper explanation, use cases, code examples, FAQs, and comparison sections to improve topical authority.",
+    "Improve readability with short sections, descriptive headings, and concise explanatory language to make the page easier for AI to summarize.",
+    "Strengthen expertise and trust by adding author credentials, update dates, source references, and links to related internal resources."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "Steel Node SDK documentation",
+    "Steel.dev Node.js SDK for browser automation",
+    "How to use Steel Node SDK",
+    "Steel browser automation Node SDK examples",
+    "Steel.dev blog Steel Node SDK",
+    "Node SDK for controlling browsers with Steel",
+    "Steel.dev API and Node.js integration",
+    "Install and use Steel Node SDK",
+    "Steel Node SDK quickstart",
+    "Programmatic browser automation with Steel Node SDK"
+  ]
+}

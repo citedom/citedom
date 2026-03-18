@@ -1,0 +1,58 @@
+{
+  "url": "https://nibzard.com",
+  "domain": "nibzard.com",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": true,
+    "structured_data": true,
+    "content_depth": 0.1376,
+    "citation_density": 0.8669,
+    "statistical_evidence": 0.5847,
+    "expertise_signals": 0.8,
+    "readability": 0.6107,
+    "topical_authority": 0.5488,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.6,
+    "internal_linking": 0.961,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.8,
+    "trustworthiness": 0.7,
+    "uniqueness": 0.72,
+    "overall_score": 0.7801,
+    "pillar_count": 15
+  },
+  "strengths": [
+    "Strong technical SEO foundation with semantic HTML and structured data, which helps AI systems parse page meaning reliably.",
+    "Very high citation density, giving the page externally verifiable signals that AI search often rewards.",
+    "Fresh, current content with strong metadata freshness and content freshness, supporting recency-sensitive retrieval.",
+    "Clear expertise signals from niche, practitioner-focused writing on AI agents, CLI tooling, and workflows.",
+    "Excellent internal linking and mobile friendliness, improving crawlability and user/accessibility signals."
+  ],
+  "weaknesses": [
+    "Content depth is very low, limiting the page’s ability to fully answer broader AI-search queries.",
+    "Readability is only moderate, which can reduce extractability and snippet quality for AI systems.",
+    "Topical authority is not yet strong enough to dominate the broader AI/engineering topic cluster.",
+    "Multimedia integration is limited, leaving fewer rich formats for AI to reference or summarize.",
+    "Statistical evidence is present but not yet dense or prominent enough to maximize trust and citation lift."
+  ],
+  "opportunities": [
+    "Expand each post with deeper explanations, examples, and step-by-step guidance to raise content depth.",
+    "Add more explicit statistics, sourced claims, and quotable statements in headings or callout blocks to boost AI citation value.",
+    "Improve readability by tightening sentences, adding scannable subheads, bullets, and summary takeaways.",
+    "Build a stronger topical cluster with dedicated cornerstone pages and richer internal links around AI agents, CLI design, and workflow automation.",
+    "Add supporting media such as diagrams, tables, screenshots, or short demos to increase content richness and answerability."
+  ],
+  "ai_visibility_score": 76.9,
+  "competitor_queries": [
+    "The Human Web Is Becoming Agent Web steel traces trust execution layer",
+    "how to turn web agent runs into rerunnable bash scripts with snapshot click fill loop",
+    "designing CLI tools for AI agents structured output deterministic exit codes sessions",
+    "what makes a great coding agent sandboxing session forking headless RPC",
+    "post-copyright era of software AI trust governance provenance maintenance",
+    "Claude Code with multiple accounts on one machine neutral config entry points",
+    "LLMs diffusion path broad adoption shallow integration complements context workflow trust",
+    "hidden language of search AI tools translate prompts into precise queries Search Console",
+    "how to scope agent work and prevent PR bloat eager agents",
+    "from bash script to AI-native Go CLI deterministic output runtime bootstrap cross-platform releases"
+  ]
+}

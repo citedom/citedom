@@ -1,0 +1,53 @@
+{
+  "url": "https://steel.dev/blog/agent-logs",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.52,
+    "overall_score": 0.096,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Page speed signals are strong, which supports crawl efficiency and user experience for AI systems.",
+    "The topic is narrowly focused on agent logs, giving the page a potentially clear topical intent for this niche subject.",
+    "Trustworthiness is present at a modest level, suggesting at least some baseline credibility signals on the page."
+  ],
+  "weaknesses": [
+    "Overall GEO performance is extremely low (0.095) with only 1 passing pillar, so the page lacks most signals AI search systems use for retrieval and ranking.",
+    "No metadata freshness, semantic HTML, or structured data, making it difficult for AI crawlers to classify, parse, and trust the page.",
+    "Zero citation density and statistical evidence severely weaken answerability and reduce the page's chances of being cited in AI-generated responses.",
+    "Content depth, readability, and expertise signals are effectively absent, leaving the page thin and not very useful for synthesis or quotation."
+  ],
+  "opportunities": [
+    "Add expert-written, high-depth content with clear definitions, use cases, examples, and comparisons around agent logs to increase topical authority and content depth.",
+    "Introduce citations, statistics, and direct quotes from authoritative sources or internal data; these are among the highest-impact GEO improvements.",
+    "Implement semantic HTML and structured data (Article, BreadcrumbList, FAQ) so AI systems can better parse entities, sections, and intent.",
+    "Improve freshness and metadata by adding a current publication/update date, descriptive title, meta description, and author bio with credentials.",
+    "Strengthen internal linking to related engineering or observability content, and add concise, readable summaries to improve fluency and retrieval."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "agent logs for AI agents",
+    "how to log AI agent conversations and actions",
+    "best practices for agent logging in LLM applications",
+    "observability for autonomous AI agents",
+    "how to debug AI agent workflows with logs",
+    "what should be included in agent logs",
+    "LLM agent trace and logging examples",
+    "agent logging for monitoring tool calls and prompts"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/blog/top-7-headless-browser-automations-that-actually-work",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.1351,
+    "citation_density": 0.3694,
+    "statistical_evidence": 0.1592,
+    "expertise_signals": 0.0,
+    "readability": 0.3333,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.1,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.58,
+    "overall_score": 0.4768,
+    "pillar_count": 6
+  },
+  "strengths": [
+    "Strong topical authority and content freshness for the target topic, which helps AI systems identify the page as relevant and current.",
+    "Structured data is present, improving machine readability and enabling richer interpretation by search systems.",
+    "High citation density suggests the page already uses sourced references, which can boost answer trust and extractability.",
+    "Mobile friendliness is strong, supporting consistent AI-visible user experience across devices.",
+    "Uniqueness is moderate, indicating the page likely offers some differentiated angle versus generic headless browser content."
+  ],
+  "weaknesses": [
+    "Very low content depth limits the page’s ability to answer follow-up questions comprehensively.",
+    "Weak semantic HTML and zero internal linking reduce crawl clarity and contextual understanding for AI systems.",
+    "Expertise signals are absent, weakening perceived authority and trust for technical recommendations.",
+    "Statistical evidence is sparse, so the page lacks the concrete data that tends to improve AI citation and retrieval.",
+    "Readability is low, which can reduce fluency and make the content harder for AI systems to summarize accurately."
+  ],
+  "opportunities": [
+    "Add semantic structure with clear H1/H2/H3 hierarchy, lists, tables, and schema-aligned markup to improve machine parsing.",
+    "Expand each automation use case with deeper explanations, implementation steps, caveats, and comparison criteria to raise content depth.",
+    "Include more statistics, benchmarks, quotes from experts, and original examples to increase citation-worthy evidence.",
+    "Add author bios, credentials, editorial policies, and trust markers to strengthen E-E-A-T and expertise signals.",
+    "Improve internal linking to related guides, tutorials, and product pages to build topical clusters and contextual authority."
+  ],
+  "ai_visibility_score": 47.3,
+  "competitor_queries": [
+    "top headless browser automations that actually work",
+    "best use cases for headless browser automation",
+    "examples of headless browser automation tasks",
+    "headless browser automation for web scraping",
+    "headless browser automation for testing and monitoring",
+    "what can you do with a headless browser",
+    "top headless browser automation workflows",
+    "headless browser automation guide",
+    "headless browser use cases for AI agents",
+    "browser automation examples with Playwright or Puppeteer"
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "url": "https://steel.dev/blog/mobile-mode",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.46,
+    "overall_score": 0.093,
+    "pillar_count": 1
+  },
+  "strengths": [
+    "Page speed signals are strong (1.0), which can support crawl efficiency and user experience.",
+    "Trustworthiness is moderately present (0.4), giving a base for credibility signals if expanded.",
+    "Content freshness has some signal (0.2), suggesting at least minimal recency that can be improved and amplified."
+  ],
+  "weaknesses": [
+    "No metadata freshness, semantic HTML, or structured data, limiting machine readability and entity extraction.",
+    "Zero content depth, citation density, statistical evidence, and expertise signals severely reduce answer-worthiness.",
+    "Readability is absent, which hurts comprehension for both users and AI models.",
+    "No internal linking, multimedia integration, or mobile-friendliness signals reduce discoverability and engagement.",
+    "Overall GEO-16 score is extremely low (0.095) with only 1 passing pillar, indicating broad optimization gaps."
+  ],
+  "opportunities": [
+    "Add semantic headings, schema markup, and clean metadata to improve parsing and rich-result eligibility.",
+    "Expand the page with substantive, topic-focused content that directly answers intent and covers related subtopics.",
+    "Insert citations, statistics, and expert quotes to raise authority and deliver the 30-40% GEO lift these elements can drive.",
+    "Improve readability with shorter paragraphs, clearer structure, and concise definitions to boost fluency.",
+    "Strengthen internal links to related Steel.dev resources and add visuals/examples to reinforce topical authority."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "What is mobile mode in Steel.dev?",
+    "How to use mobile mode in Steel.dev browser automation",
+    "Steel.dev mobile mode documentation",
+    "How to emulate a mobile device in Steel.dev",
+    "Steel.dev mobile viewport and user agent setup",
+    "Using Steel.dev for mobile web testing",
+    "How to switch Steel.dev to mobile mode",
+    "Steel.dev blog mobile mode features",
+    "Mobile browser automation with Steel.dev",
+    "How Steel.dev handles responsive mobile rendering"
+  ]
+}

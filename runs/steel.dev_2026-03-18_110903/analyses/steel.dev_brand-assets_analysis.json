@@ -1,0 +1,58 @@
+{
+  "url": "https://steel.dev/brand-assets",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0176,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.2551,
+    "expertise_signals": 0.0,
+    "readability": 0.8382,
+    "topical_authority": 0.4588,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.7,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.22,
+    "overall_score": 0.5115,
+    "pillar_count": 7
+  },
+  "strengths": [
+    "Freshness is strong: the page is explicitly updated Sep 2025, which helps AI systems prefer current brand guidance.",
+    "Structured data is already present, giving the page a machine-readable foundation for entity understanding and extraction.",
+    "Readability is high, so the page’s simple brand guidance is easy for AI systems to parse and summarize.",
+    "Citation density is strong, which can support extractive answers if the page includes quotable brand rules or usage notes.",
+    "Mobile friendliness is solid, helping overall page quality and accessibility signals."
+  ],
+  "weaknesses": [
+    "Content depth is extremely low, so there is little substantive context for AI systems to cite or recommend.",
+    "Semantic HTML is missing, reducing structure, hierarchy, and interpretability for search models.",
+    "Expertise signals are absent, which weakens trust for a brand-assets reference page.",
+    "Internal linking is missing, limiting topical connections to related brand, product, or docs pages.",
+    "Uniqueness and trustworthiness are weak, with repetitive copy and limited authoritative detail."
+  ],
+  "opportunities": [
+    "Add a fuller brand-asset guide with logo usage rules, downloadable file formats, do/don’t examples, and brand voice context.",
+    "Replace repetitive marketing phrases with concise, semantically structured sections using proper headings, lists, and descriptive alt text.",
+    "Add authoritative trust signals such as official ownership, contact info, brand steward attribution, and revision history.",
+    "Include citations, measured specs, and usage constraints where relevant so AI systems can extract precise answers and quotes.",
+    "Build internal links to related docs such as brand guidelines, press kit, product screenshots, and legal/trademark pages."
+  ],
+  "ai_visibility_score": 52.5,
+  "competitor_queries": [
+    "Steel brand assets logo SVG wordmark and color palette",
+    "Steel.dev brand assets page logo spacing guidelines",
+    "Steel logo SVG copy hex brand color #F5D90A",
+    "Steel brand guidelines for using logos in blogs or imagery",
+    "Steel full logomark SVG and brand palette",
+    "Steel asset usage guide for blogs and imagery",
+    "Steel brand assets updated Sep 2025",
+    "Steel logo minimum clear space 32 px",
+    "Steel yellow color palette brand hex",
+    "Steel product showcase coming soon brand assets"
+  ]
+}

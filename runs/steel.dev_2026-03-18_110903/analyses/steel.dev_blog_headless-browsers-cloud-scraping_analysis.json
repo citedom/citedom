@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/headless-browsers-cloud-scraping",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.1395,
+    "citation_density": 0.6474,
+    "statistical_evidence": 0.1601,
+    "expertise_signals": 0.0,
+    "readability": 0.3333,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.1,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.4,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.56,
+    "overall_score": 0.4957,
+    "pillar_count": 7
+  },
+  "strengths": [
+    "Strong topical authority and freshness for the headless browsers/cloud scraping topic, which helps AI systems trust the page as relevant and current.",
+    "Structured data is present, giving search engines clearer machine-readable context for entity and page interpretation.",
+    "High citation density suggests the content already uses external references or source material, which is favorable for AI answer extraction.",
+    "Mobile friendliness is strong, reducing usability friction and supporting broader index and retrieval quality."
+  ],
+  "weaknesses": [
+    "Overall GEO score is below the recommended threshold, indicating the page is not yet optimized for AI search visibility.",
+    "Semantic HTML is missing, which can weaken content parsing, sectioning, and passage-level retrieval by AI systems.",
+    "Expertise signals are absent, limiting E-E-A-T-style trust and making it harder for models to attribute authority to the content.",
+    "Readability is low, which can reduce fluency and make the page harder for AI systems to summarize accurately.",
+    "Internal linking is absent, so the page has weak topical reinforcement and fewer pathways for authority transfer across related content."
+  ],
+  "opportunities": [
+    "Add semantic HTML structure with clear H1-H3 hierarchy, lists, tables, and descriptive anchors to improve passage extraction and retrieval.",
+    "Increase expertise signals by adding author credentials, reviewer notes, updated-by metadata, and explicit real-world experience with cloud scraping.",
+    "Strengthen statistical evidence with concrete benchmarks, performance numbers, and comparisons; this can materially improve GEO performance.",
+    "Improve readability by shortening sentences, reducing jargon, and adding concise definitions and summary callouts for key concepts.",
+    "Build internal links to related headless browser, scraping, proxy, and automation guides to reinforce topical clusters and authority."
+  ],
+  "ai_visibility_score": 49.3,
+  "competitor_queries": [
+    "headless browsers for cloud scraping",
+    "how to use headless browsers for web scraping in the cloud",
+    "headless browser cloud scraping best practices",
+    "browser automation for scraping dynamic websites",
+    "cloud based headless browser scraping tools",
+    "scraping JavaScript rendered websites with headless browsers",
+    "how to run Playwright or Puppeteer in the cloud for scraping",
+    "headless browser vs HTTP requests for web scraping",
+    "scalable web scraping with headless browsers",
+    "anti-bot detection and headless browser scraping"
+  ]
+}

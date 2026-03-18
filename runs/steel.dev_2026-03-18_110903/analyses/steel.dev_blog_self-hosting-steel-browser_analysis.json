@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev/blog/self-hosting-steel-browser",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": false,
+    "semantic_html": false,
+    "structured_data": false,
+    "content_depth": 0.0,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.0,
+    "topical_authority": 0.0,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 0.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.58,
+    "overall_score": 0.099,
+    "pillar_count": 2
+  },
+  "strengths": [
+    "Very fast page speed signal (1.0), which supports crawl efficiency and user experience.",
+    "Moderate trustworthiness score (0.4) suggests some baseline credibility or brand association already exists.",
+    "Some content freshness is present (0.2), indicating the page may have at least limited recency signals.",
+    "Unique topic focus on self-hosting a Steel browser may give the page a niche angle that can support differentiation."
+  ],
+  "weaknesses": [
+    "No metadata freshness, semantic HTML, or structured data, making it harder for AI systems to parse and trust the page.",
+    "Zero content depth, citation density, statistical evidence, expertise signals, and readability scores severely limit answerability and authority.",
+    "No internal linking or multimedia integration reduces contextual understanding and discovery pathways.",
+    "Mobile friendliness is scored at 0.0, which can hurt usability and search performance on mobile-first indexing.",
+    "Overall GEO score is extremely low (0.095) with only 1 passing pillar, indicating the page is not currently competitive for AI search visibility."
+  ],
+  "opportunities": [
+    "Add expert-authored, well-structured content that explains self-hosting steps, tradeoffs, prerequisites, and troubleshooting in depth.",
+    "Include citations, benchmarks, stats, and direct quotes from official docs or maintainers to raise AI citation confidence.",
+    "Implement semantic HTML and schema.org structured data (Article, FAQ, HowTo) to improve machine parsing and rich result eligibility.",
+    "Improve readability with concise headings, step-by-step instructions, tables, and plain-language summaries to raise fluency.",
+    "Strengthen internal linking to related product, docs, and blog pages, and add diagrams/screenshots to increase topical authority and clarity."
+  ],
+  "ai_visibility_score": 9.5,
+  "competitor_queries": [
+    "how to self-host Steel Browser",
+    "self-hosting Steel browser guide",
+    "Steel browser self-hosted deployment",
+    "Steel browser open source self-hosting",
+    "how to deploy Steel browser on your own infrastructure",
+    "self-hosted browser automation platform Steel",
+    "Steel browser on-premise setup",
+    "Steel browser Docker deployment",
+    "self-hosting browser for AI agents",
+    "Steel browser blog self hosting"
+  ]
+}

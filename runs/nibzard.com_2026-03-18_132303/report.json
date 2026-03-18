@@ -1,0 +1,51 @@
+{
+  "url": "https://nibzard.com",
+  "domain": "nibzard.com",
+  "generated_at": "2026-03-18T13:23:38.051523+00:00",
+  "executive_summary": "With an AI Visibility Score of 76.9/100 from the page analyzed, **nibzard.com is already well-positioned for AI search surfaces** such as ChatGPT, Perplexity, and Google AI Overviews, particularly on recency-sensitive topics, due to strong freshness, citation density, practitioner expertise, and solid technical SEO. The main limitation is **answer completeness rather than crawlability**: low content depth, only moderate readability, limited multimedia, and still-maturing topical authority reduce the likelihood of being selected as a primary synthesis source. GEO research suggests that **adding more prominent citations and statistical evidence can lift visibility by 30–40%**, while **improving fluency/readability can add another 15–30%**, making these the highest-impact near-term actions. Next, nibzard.com should expand deeper topic-cluster content around AI agents, CLI tooling, and workflows, enrich pages with data points and visual assets, and target a **GEO-16 score of at least 0.70 across 12+ optimization pillars** to strengthen consistent inclusion in AI-generated answers.",
+  "ai_visibility_score": 76.9,
+  "geo16_score": 0.771,
+  "geo16_pillar_count": 16,
+  "geo16_details": {
+    "metadata_freshness": 1.0,
+    "semantic_html": 1.0,
+    "structured_data": 1.0,
+    "content_depth": 0.138,
+    "citation_density": 0.867,
+    "statistical_evidence": 0.585,
+    "expertise_signals": 0.8,
+    "readability": 0.611,
+    "topical_authority": 0.549,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.6,
+    "internal_linking": 0.961,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.8,
+    "trustworthiness": 0.7,
+    "uniqueness": 0.72
+  },
+  "strengths": [
+    "Fresh, current content with strong metadata freshness and content freshness, supporting recency-sensitive retrieval.",
+    "Very high citation density, giving the page externally verifiable signals that AI search often rewards.",
+    "Clear expertise signals from niche, practitioner-focused writing on AI agents, CLI tooling, and workflows.",
+    "Strong technical SEO foundation with semantic HTML and structured data, which helps AI systems parse page meaning reliably.",
+    "Excellent internal linking and mobile friendliness, improving crawlability and user/accessibility signals."
+  ],
+  "weaknesses": [
+    "Content depth is very low, limiting the page’s ability to fully answer broader AI-search queries.",
+    "Readability is only moderate, which can reduce extractability and snippet quality for AI systems.",
+    "Statistical evidence is present but not yet dense or prominent enough to maximize trust and citation lift.",
+    "Multimedia integration is limited, leaving fewer rich formats for AI to reference or summarize.",
+    "Topical authority is not yet strong enough to dominate the broader AI/engineering topic cluster."
+  ],
+  "recommendations": [],
+  "competitor_insights": [],
+  "pages_analyzed": 1,
+  "site_type": "blog",
+  "site_type_recommendations": [
+    "Cite research papers and studies (add DOI/arXiv links)",
+    "Include author bylines with expertise credentials",
+    "Add 'sources' sections with formatted references",
+    "Update content with current year statistics"
+  ]
+}
