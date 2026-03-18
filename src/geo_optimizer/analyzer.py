@@ -1,0 +1,411 @@
+# ABOUTME: Core GEO analysis engine that combines heuristic pillar scoring with LLM evaluation.
+# ABOUTME: Produces a full ContentAnalysis including strategies, strengths, weaknesses, and opportunities.
+from __future__ import annotations
+
+import logging
+from typing import Any, Protocol
+from urllib.parse import urlparse
+
+from pydantic import BaseModel, Field
+
+from geo_optimizer.config import get_config
+from geo_optimizer.metrics import GEO16Score, evaluate_geo16
+from geo_optimizer.prompts import load_prompt
+
+logger = logging.getLogger(__name__)
+
+# ---------------------------------------------------------------------------
+# GEO content strategies and their research-backed impact ranges.
+# Citations, statistics, and quotes: 30-40% improvement.
+# Fluency optimization: 15-30% improvement.
+# Keyword stuffing does NOT help — traditional SEO fails for GEO.
+# Target: GEO-16 overall_score >= 0.70, pillar_count >= 12.
+# Lower-ranked sites benefit most from optimization.
+# ---------------------------------------------------------------------------
+
+
+class LLMClientProtocol(Protocol):
+    """Protocol that any LLM wrapper must satisfy."""
+
+    async def chat(self, messages: list[dict], temperature: float = ..., max_tokens: int = ...) -> str: ...
+
+    async def function_call(
+        self,
+        *,
+        instructions: str,
+        prompt: str,
+        tool: dict[str, Any],
+        model: str | None = ...,
+        reasoning_effort: str | None = ...,
+    ) -> dict[str, Any]: ...
+
+
+class ContentAnalysis(BaseModel):
+    """Full GEO analysis result for a single page."""
+
+    url: str
+    domain: str
+    geo16: GEO16Score
+    content_strategies: dict[str, float] = Field(
+        default_factory=dict,
+        description="Score (0-1) for each GEO content strategy.",
+    )
+    strengths: list[str] = Field(default_factory=list)
+    weaknesses: list[str] = Field(default_factory=list)
+    opportunities: list[str] = Field(default_factory=list)
+    ai_visibility_score: float = Field(
+        default=0.0,
+        ge=0.0,
+        le=100.0,
+        description="Composite AI visibility score on a 0-100 scale.",
+    )
+    competitor_queries: list[str] = Field(
+        default_factory=list,
+        description="Queries this page is likely to surface for in generative search.",
+    )
+
+
+# ---------------------------------------------------------------------------
+# Function calling tool schemas (strict mode)
+# ---------------------------------------------------------------------------
+
+
+def _build_strategy_tool(strategies: list[str]) -> dict[str, Any]:
+    """Build the function tool schema for strategy scoring."""
+    properties = {
+        strategy: {
+            "type": "number",
+            "description": f"Score for the '{strategy}' strategy, between 0.0 and 1.0.",
+        }
+        for strategy in strategies
+    }
+    return {
+        "type": "function",
+        "name": "score_strategies",
+        "description": (
+            "Score web page content on each GEO content strategy. "
+            "Each score is a float between 0.0 (absent/poor) and 1.0 (excellent)."
+        ),
+        "parameters": {
+            "type": "object",
+            "properties": properties,
+            "required": list(strategies),
+            "additionalProperties": False,
+        },
+        "strict": True,
+    }
+
+
+SWOT_TOOL: dict[str, Any] = {
+    "type": "function",
+    "name": "report_swot",
+    "description": (
+        "Report strengths, weaknesses, and opportunities for a web page's "
+        "AI search visibility based on GEO-16 pillar scores and content analysis."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "strengths": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "3-5 specific strengths for AI search visibility.",
+            },
+            "weaknesses": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "3-5 specific weaknesses hurting AI search visibility.",
+            },
+            "opportunities": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "3-5 actionable optimization opportunities.",
+            },
+        },
+        "required": ["strengths", "weaknesses", "opportunities"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+QUERIES_TOOL: dict[str, Any] = {
+    "type": "function",
+    "name": "suggest_queries",
+    "description": (
+        "Suggest 5-10 search queries that an AI-powered search engine "
+        "(e.g., Google AI Overviews, Perplexity, Bing Chat) would most likely "
+        "cite this page for."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "queries": {
+                "type": "array",
+                "items": {"type": "string"},
+                "description": "List of search query strings.",
+            },
+        },
+        "required": ["queries"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+COMPETITOR_TOOL: dict[str, Any] = {
+    "type": "function",
+    "name": "list_competitors",
+    "description": (
+        "List the top 5 websites most likely to be cited by an AI search engine "
+        "for a given query, with domain, reason, and authority score."
+    ),
+    "parameters": {
+        "type": "object",
+        "properties": {
+            "competitors": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "domain": {
+                            "type": "string",
+                            "description": "The competitor's domain name.",
+                        },
+                        "reason": {
+                            "type": "string",
+                            "description": "Why this competitor would be cited.",
+                        },
+                        "authority_score": {
+                            "type": "number",
+                            "description": "Estimated authority score between 0.0 and 1.0.",
+                        },
+                    },
+                    "required": ["domain", "reason", "authority_score"],
+                    "additionalProperties": False,
+                },
+                "description": "Top competing pages for this query.",
+            },
+        },
+        "required": ["competitors"],
+        "additionalProperties": False,
+    },
+    "strict": True,
+}
+
+
+# ---------------------------------------------------------------------------
+# Analyzer
+# ---------------------------------------------------------------------------
+
+
+class GEOAnalyzer:
+    """Orchestrates GEO analysis by combining heuristic pillar scoring with LLM evaluation."""
+
+    def __init__(self, llm: LLMClientProtocol) -> None:
+        self._llm = llm
+
+    async def analyze_page(
+        self,
+        scrape_result: dict[str, Any],
+        markdown_content: str,
+    ) -> ContentAnalysis:
+        """Run a full GEO analysis on a scraped page.
+
+        Args:
+            scrape_result: Dict with at least ``url`` and ``html`` keys from the scraper.
+            markdown_content: Extracted markdown/text representation of the page.
+
+        Returns:
+            A fully-populated ContentAnalysis.
+        """
+        url: str = scrape_result["url"]
+        html: str = scrape_result.get("html", "")
+        domain = urlparse(url).netloc
+
+        # Step 1: Heuristic GEO-16 evaluation
+        geo16 = evaluate_geo16(html, markdown_content, url)
+
+        # Step 2: LLM-based strategy scoring (function calling)
+        content_strategies = await self._evaluate_strategies(url, markdown_content)
+
+        # Step 3: LLM-based strengths / weaknesses / opportunities (function calling)
+        swot = await self._evaluate_swot(url, markdown_content, geo16)
+
+        # Step 4: LLM-based query suggestions (function calling)
+        competitor_queries = await self._suggest_queries(url, markdown_content)
+
+        # Step 5: Compute composite AI visibility score (0-100)
+        ai_visibility_score = _compute_visibility_score(geo16, content_strategies)
+
+        return ContentAnalysis(
+            url=url,
+            domain=domain,
+            geo16=geo16,
+            content_strategies=content_strategies,
+            strengths=swot.get("strengths", []),
+            weaknesses=swot.get("weaknesses", []),
+            opportunities=swot.get("opportunities", []),
+            ai_visibility_score=ai_visibility_score,
+            competitor_queries=competitor_queries,
+        )
+
+    async def analyze_competitors(
+        self,
+        url: str,
+        queries: list[str],
+    ) -> list[dict[str, Any]]:
+        """Identify top competing pages for a set of queries.
+
+        For each query, uses function calling to get structured competitor data.
+
+        Args:
+            url: The page being optimized.
+            queries: Queries the page targets.
+
+        Returns:
+            List of competitor analysis dicts, one per query.
+        """
+        task_cfg = get_config().llm.competitor_analysis
+        results: list[dict[str, Any]] = []
+        for query in queries:
+            system = load_prompt("competitor_system.j2")
+            prompt = load_prompt("competitor_eval.j2", query=query, url=url)
+            try:
+                result = await self._llm.function_call(
+                    instructions=system,
+                    prompt=prompt,
+                    tool=COMPETITOR_TOOL,
+                    model=task_cfg.model,
+                    reasoning_effort=task_cfg.reasoning_effort,
+                )
+                competitors = result.get("competitors", [])
+            except Exception:
+                logger.warning("Failed to get competitor data for query: %s", query)
+                competitors = []
+
+            results.append(
+                {
+                    "query": query,
+                    "competitors": competitors,
+                }
+            )
+        return results
+
+    # ------------------------------------------------------------------
+    # Private helpers
+    # ------------------------------------------------------------------
+
+    async def _evaluate_strategies(self, url: str, content: str) -> dict[str, float]:
+        """Score the page on each GEO content strategy via function calling."""
+        cfg = get_config().analysis
+        task_cfg = get_config().llm.strategy_scoring
+        geo_strategies = cfg.geo_strategies
+
+        system = load_prompt("strategy_system.j2")
+        prompt = load_prompt(
+            "strategy_eval.j2",
+            url=url,
+            content=_truncate(content, cfg.content_truncation_strategy),
+        )
+        try:
+            result = await self._llm.function_call(
+                instructions=system,
+                prompt=prompt,
+                tool=_build_strategy_tool(geo_strategies),
+                model=task_cfg.model,
+                reasoning_effort=task_cfg.reasoning_effort,
+            )
+            # Clamp values to 0-1 and ensure all strategies present.
+            return {
+                strategy: min(max(float(result.get(strategy, 0.0)), 0.0), 1.0)
+                for strategy in geo_strategies
+            }
+        except Exception:
+            logger.warning("Failed to get strategy scores via function calling.")
+            return {strategy: 0.0 for strategy in geo_strategies}
+
+    async def _evaluate_swot(
+        self, url: str, content: str, geo16: GEO16Score
+    ) -> dict[str, list[str]]:
+        """Get strengths, weaknesses, and opportunities via function calling."""
+        cfg = get_config().analysis
+        task_cfg = get_config().llm.swot_analysis
+        geo16_json = geo16.model_dump_json(indent=2)
+        system = load_prompt("swot_system.j2")
+        prompt = load_prompt(
+            "swot_eval.j2",
+            geo16_json=geo16_json,
+            url=url,
+            content_preview=_truncate(content, cfg.content_truncation_preview),
+        )
+        try:
+            result = await self._llm.function_call(
+                instructions=system,
+                prompt=prompt,
+                tool=SWOT_TOOL,
+                model=task_cfg.model,
+                reasoning_effort=task_cfg.reasoning_effort,
+            )
+            return {
+                "strengths": list(result.get("strengths", [])),
+                "weaknesses": list(result.get("weaknesses", [])),
+                "opportunities": list(result.get("opportunities", [])),
+            }
+        except Exception:
+            logger.warning("Failed to get SWOT analysis via function calling.")
+            return {"strengths": [], "weaknesses": [], "opportunities": []}
+
+    async def _suggest_queries(self, url: str, content: str) -> list[str]:
+        """Suggest queries the page would surface for via function calling."""
+        cfg = get_config().analysis
+        task_cfg = get_config().llm.query_suggestions
+        system = load_prompt("queries_system.j2")
+        prompt = load_prompt(
+            "queries_eval.j2",
+            url=url,
+            content_preview=_truncate(content, cfg.content_truncation_preview),
+        )
+        try:
+            result = await self._llm.function_call(
+                instructions=system,
+                prompt=prompt,
+                tool=QUERIES_TOOL,
+                model=task_cfg.model,
+                reasoning_effort=task_cfg.reasoning_effort,
+            )
+            queries = result.get("queries", [])
+            return [str(q) for q in queries[:cfg.query_limit]]
+        except Exception:
+            logger.warning("Failed to get query suggestions via function calling.")
+            return []
+
+
+# ---------------------------------------------------------------------------
+# Utility functions
+# ---------------------------------------------------------------------------
+
+
+def _compute_visibility_score(
+    geo16: GEO16Score, strategies: dict[str, float]
+) -> float:
+    """Combine GEO-16 overall score and strategy scores into a 0-100 visibility score.
+
+    Weighting: 60% GEO-16 pillars, 40% content strategies (research shows
+    citations/stats/quotes are the highest-impact levers).
+    """
+    cfg = get_config().analysis.visibility_weights
+    pillar_component = geo16.overall_score * cfg.geo16
+
+    if strategies:
+        strategy_avg = sum(strategies.values()) / len(strategies)
+    else:
+        strategy_avg = 0.0
+    strategy_component = strategy_avg * cfg.strategy
+
+    return round(min(pillar_component + strategy_component, 100.0), 1)
+
+
+def _truncate(text: str, max_chars: int) -> str:
+    """Truncate text to max_chars, appending an ellipsis if trimmed."""
+    if len(text) <= max_chars:
+        return text
+    return text[:max_chars] + "..."

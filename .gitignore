@@ -1,0 +1,17 @@
+# Run output directories (contain scraped data, analysis, reports)
+runs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+*.egg-info/
+dist/
+build/
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
