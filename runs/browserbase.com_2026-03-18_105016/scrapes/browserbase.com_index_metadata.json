@@ -1,0 +1,25 @@
+{
+  "url": "https://browserbase.com",
+  "title": "Browserbase: A web browser for AI agents & applications",
+  "meta_description": "Cloud browser infrastructure for AI agents and automation. Run Playwright, Puppeteer, and Selenium at scale with stealth mode, session persistence, and debugging tools.",
+  "headings": [
+    "h1: We help AIuse the web.",
+    "h2: Autonomously read, write, and perform taskson the web with a headless browser.",
+    "h2: Features",
+    "h2: How it works",
+    "h2: Anything you do with a web browser, you can do with Browserbase",
+    "h2: Developer love",
+    "h3: Seamless integration",
+    "h3: Scalable",
+    "h3: Fast",
+    "h3: Secure",
+    "h3: Observable",
+    "h3: Stealth",
+    "h3: Extensible",
+    "h3: Developer First",
+    "h4: Trusted by AI-first companies worldwide"
+  ],
+  "structured_data": [],
+  "link_count": 103,
+  "status_code": 200
+}

@@ -1,0 +1,58 @@
+{
+  "url": "https://www.kernel.sh/",
+  "domain": "www.kernel.sh",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0044,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.6217,
+    "topical_authority": 0.0024,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.7,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.42,
+    "overall_score": 0.3568,
+    "pillar_count": 5
+  },
+  "strengths": [
+    "Metadata freshness is enabled, which helps AI systems detect recently updated content.",
+    "Structured data is present, improving machine readability and entity understanding.",
+    "Mobile friendliness is strong, supporting good user experience and crawlability on mobile-first systems.",
+    "Page speed signals are reasonably good, which can improve accessibility and engagement.",
+    "Readability is moderate, giving the page a baseline level of fluency for AI extraction."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, making it harder for AI systems to parse heading structure and content hierarchy.",
+    "Content depth is extremely low, limiting the page’s ability to answer nuanced search intents.",
+    "Citation density and statistical evidence are both absent, reducing credibility and AI citation potential.",
+    "Expertise signals and topical authority are very weak, so the page lacks subject-matter trust signals.",
+    "Internal linking, multimedia integration, and trustworthiness are all weak, which limits contextual relevance and authority."
+  ],
+  "opportunities": [
+    "Add authoritative citations, statistics, and direct quotes to raise AI citation potential and credibility.",
+    "Expand the page with deeper, topic-clustered content that answers adjacent questions and common follow-ups.",
+    "Implement semantic HTML structure with clear headings, lists, and section labels for better AI parsing.",
+    "Strengthen expertise and trust signals by adding author bios, company credentials, and sourced claims.",
+    "Build internal links to related pages and add supporting multimedia to improve topical authority and engagement."
+  ],
+  "ai_visibility_score": 36.1,
+  "competitor_queries": [
+    "kernel.sh what is Kernel AI platform",
+    "Kernel.sh website overview",
+    "Kernel sh product features",
+    "Kernel AI search engine optimization platform",
+    "Kernel.sh company pricing features",
+    "Kernel.sh docs or getting started",
+    "Kernel.sh use cases for generative AI search",
+    "Kernel.sh homepage summary",
+    "Kernel.sh alternatives",
+    "Kernel.sh contact or support"
+  ]
+}

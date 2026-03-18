@@ -1,0 +1,57 @@
+{
+  "url": "https://steel.dev",
+  "domain": "steel.dev",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": false,
+    "structured_data": true,
+    "content_depth": 0.0462,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.7015,
+    "expertise_signals": 0.0,
+    "readability": 0.5549,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.4,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.5,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.32,
+    "overall_score": 0.5681,
+    "pillar_count": 8
+  },
+  "strengths": [
+    "Clear topical focus on browser infrastructure for AI agents, which aligns strongly with the page's core intent and query relevance.",
+    "Structured data is present, helping search systems better understand the product and entity.",
+    "The page appears fresh and metadata is up to date, which supports recency-sensitive AI retrieval.",
+    "Strong topical authority and decent statistical evidence suggest the page already signals relevance and credibility on its main subject."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, making it harder for AI systems to extract hierarchy, sections, and key claims accurately.",
+    "Content depth is very low and the page is largely repetitive, reducing answer usefulness and citation-worthiness.",
+    "Expertise signals are absent, with no visible author, credentials, or company proof points to establish trust.",
+    "Internal linking is missing, limiting entity reinforcement and helping neither crawl paths nor topic clustering.",
+    "Uniqueness is weak because large portions of the content are duplicated and generic, which hurts model salience."
+  ],
+  "opportunities": [
+    "Add concise, original explanatory sections with use cases, architecture, security, pricing, and integration details to increase content depth and citation value.",
+    "Introduce semantic HTML structure with proper H1/H2/H3s, lists, code blocks, and descriptive alt text so AI systems can parse the page more effectively.",
+    "Add citations, quantitative benchmarks, customer outcomes, and short expert quotes; evidence-rich content tends to yield the biggest GEO gains.",
+    "Strengthen trust and expertise by adding founder bios, company details, open-source repository links, testimonials, and clear contact/support information.",
+    "Create internal links to documentation, product pages, blog posts, and case studies to reinforce topical authority and improve crawl discoverability."
+  ],
+  "ai_visibility_score": 57.7,
+  "competitor_queries": [
+    "Steel browser API for AI agents",
+    "open source browser API for controlling fleets of browsers in the cloud",
+    "browser infrastructure for AI agents",
+    "Steel SDK browser automation for AI agents",
+    "cloud browser API for AI agent workflows",
+    "open source browser infrastructure for AI agents",
+    "how to automate flight booking with an AI browser agent",
+    "browser API for AI web automation and scraping",
+    "Steel.dev browser API documentation",
+    "browser control fleets in the cloud for AI applications"
+  ]
+}

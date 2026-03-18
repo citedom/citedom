@@ -1,0 +1,58 @@
+{
+  "url": "https://browserbase.com",
+  "domain": "browserbase.com",
+  "geo16": {
+    "metadata_freshness": true,
+    "semantic_html": true,
+    "structured_data": false,
+    "content_depth": 0.2291,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.0985,
+    "expertise_signals": 0.3,
+    "readability": 0.6174,
+    "topical_authority": 0.6334,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.6292,
+    "internal_linking": 0.7087,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 1.0,
+    "trustworthiness": 1.0,
+    "uniqueness": 0.62,
+    "overall_score": 0.6065,
+    "pillar_count": 11
+  },
+  "strengths": [
+    "Strong technical credibility signals: metadata freshness, semantic HTML, mobile friendliness, page speed, and trustworthiness are all passing.",
+    "Clear product-specific use cases and feature sections improve topical relevance for browser automation and AI agent workflows.",
+    "High citation density and internal linking support crawlability and entity/discovery signals.",
+    "Developer-oriented content includes docs, quick starts, and integrations with major frameworks (Playwright, Puppeteer, Selenium), which helps expertise signaling.",
+    "Case studies and developer testimonials add real-world proof and uniqueness for AI retrieval."
+  ],
+  "weaknesses": [
+    "Structured data is missing, limiting machine-readable context for AI search systems.",
+    "Content depth is low, with shallow coverage of features and limited explanation of outcomes, workflows, or differentiators.",
+    "Statistical evidence is sparse, so the page lacks quantified proof points that typically boost GEO performance.",
+    "Content freshness is weak, suggesting limited recent updates or time-sensitive signals.",
+    "Readability is only moderate, with dense feature messaging that may not fully answer intent-rich AI queries."
+  ],
+  "opportunities": [
+    "Add schema markup such as Organization, Product, FAQ, and Review/CaseStudy to improve AI understanding and rich-result eligibility.",
+    "Expand the page with quantified proof points, benchmarks, and outcome metrics for latency, reliability, scale, and developer productivity.",
+    "Add concise expert quotes, customer testimonials, and specific implementation examples to strengthen authority and citation value.",
+    "Deepen content around use cases, comparisons, and 'how it works' explanations to better satisfy informational and transactional prompts.",
+    "Improve freshness with dated changelogs, recent case studies, and updated statistics to signal ongoing relevance."
+  ],
+  "ai_visibility_score": 60.1,
+  "competitor_queries": [
+    "Browserbase headless browser automation platform features",
+    "Browserbase Playwright Puppeteer Selenium integration",
+    "Browserbase scalable cloud browsers serverless infrastructure",
+    "Browserbase Live View browser session recording debugging",
+    "Browserbase stealth browser automation captcha solving residential proxies",
+    "Browserbase Chrome DevTools Protocol native connection",
+    "Browserbase Stagehand web agents framework",
+    "Browserbase quick start Node.js Python headless browsers",
+    "Browserbase AI browser automation platform",
+    "Browserbase proxy fingerprint generation for browser automation"
+  ]
+}

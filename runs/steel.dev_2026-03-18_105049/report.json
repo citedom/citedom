@@ -1,0 +1,75 @@
+{
+  "url": "https://steel.dev",
+  "domain": "steel.dev",
+  "generated_at": "2026-03-18T10:51:35.319895+00:00",
+  "executive_summary": "steel.dev shows moderate readiness for AI search engines, with an AI Visibility Score of 57.7/100 from the single page analyzed: its strongest signals are clear topical focus, freshness, structured data, and decent statistical evidence, all of which support relevance for ChatGPT, Perplexity, and Google AI Overviews. However, at roughly 0.58, it sits below the recommended GEO-16 benchmark of at least 0.70 across 12+ optimization pillars, meaning it is not yet consistently positioned for high-confidence AI retrieval or citation. The highest-impact next steps are to add semantic HTML, visible expertise signals, richer and more original content, and internal links that reinforce entity relationships and topic depth. GEO research suggests that stronger citations/statistical evidence can improve AI visibility by 30–40%, while better fluency and readability can add another 15–30%, making content quality and trust enhancements the fastest path to stronger AI-search performance.",
+  "ai_visibility_score": 57.7,
+  "geo16_score": 0.558,
+  "geo16_pillar_count": 16,
+  "geo16_details": {
+    "metadata_freshness": 1.0,
+    "semantic_html": 0.0,
+    "structured_data": 1.0,
+    "content_depth": 0.046,
+    "citation_density": 1.0,
+    "statistical_evidence": 0.702,
+    "expertise_signals": 0.0,
+    "readability": 0.555,
+    "topical_authority": 1.0,
+    "content_freshness": 1.0,
+    "multimedia_integration": 0.4,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.5,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.32
+  },
+  "strengths": [
+    "Strong topical authority and decent statistical evidence suggest the page already signals relevance and credibility on its main subject.",
+    "The page appears fresh and metadata is up to date, which supports recency-sensitive AI retrieval.",
+    "Structured data is present, helping search systems better understand the product and entity.",
+    "Clear topical focus on browser infrastructure for AI agents, which aligns strongly with the page's core intent and query relevance."
+  ],
+  "weaknesses": [
+    "Semantic HTML is missing, making it harder for AI systems to extract hierarchy, sections, and key claims accurately.",
+    "Expertise signals are absent, with no visible author, credentials, or company proof points to establish trust.",
+    "Uniqueness is weak because large portions of the content are duplicated and generic, which hurts model salience.",
+    "Internal linking is missing, limiting entity reinforcement and helping neither crawl paths nor topic clustering.",
+    "Content depth is very low and the page is largely repetitive, reducing answer usefulness and citation-worthiness."
+  ],
+  "recommendations": [
+    {
+      "priority": "medium",
+      "category": "Technical SEO",
+      "title": "Use semantic HTML5 elements",
+      "description": "Replace generic <div> wrappers with <article>, <section>, <nav>, <aside>, and <header>/<footer> to communicate document structure to crawlers.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "E-E-A-T Signals",
+      "title": "Add author attribution and credentials",
+      "description": "Display author bios, link to professional profiles, and reference first-hand experience. AI engines use expertise signals when selecting sources.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "low",
+      "category": "Content Differentiation",
+      "title": "Differentiate content with unique insights",
+      "description": "Add original analysis, proprietary data, or first-hand perspectives that cannot be found on competing pages. Unique content is more likely to be cited by generative engines.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "AutoGEO paper (arXiv:2510.11438)"
+    }
+  ],
+  "competitor_insights": [],
+  "pages_analyzed": 1,
+  "site_type": "general",
+  "site_type_recommendations": [
+    "Add authoritative citations and sources",
+    "Include quantitative statistics and data",
+    "Improve content structure with clear headings",
+    "Add author attribution and expertise signals"
+  ]
+}

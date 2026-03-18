@@ -1,0 +1,92 @@
+{
+  "url": "https://www.kernel.sh/",
+  "domain": "www.kernel.sh",
+  "generated_at": "2026-03-18T10:52:02.936366+00:00",
+  "executive_summary": "With an AI Visibility Score of **36.1/100** from a **single-page analysis**, **www.kernel.sh** shows only **early-stage readiness** for AI search surfaces like **ChatGPT, Perplexity, and Google AI Overviews**: its page speed, mobile friendliness, structured data, and metadata freshness provide a solid technical base, but they are not enough to earn strong AI citations or summaries on their own. The main gap is **content authority and extractability**—the site currently lacks **citations, statistics, semantic HTML, expertise signals, internal linking, and sufficient depth**, which makes it harder for AI systems to trust, parse, and reuse the content. GEO research suggests that adding **verifiable citations and quantitative evidence can improve visibility by 30–40%**, while improving **fluency, readability, and answer completeness can lift performance by 15–30%**; the most impactful next steps are to publish deeper expert-led content, add semantic heading structure, include sourced data points, and strengthen internal links and trust signals. As a benchmark, the site should aim for a **GEO-16 score of at least 0.70 across 12+ pillars** to be considered materially competitive in AI-driven discovery.",
+  "ai_visibility_score": 36.1,
+  "geo16_score": 0.334,
+  "geo16_pillar_count": 16,
+  "geo16_details": {
+    "metadata_freshness": 1.0,
+    "semantic_html": 0.0,
+    "structured_data": 1.0,
+    "content_depth": 0.004,
+    "citation_density": 0.0,
+    "statistical_evidence": 0.0,
+    "expertise_signals": 0.0,
+    "readability": 0.622,
+    "topical_authority": 0.002,
+    "content_freshness": 0.2,
+    "multimedia_integration": 0.0,
+    "internal_linking": 0.0,
+    "mobile_friendliness": 1.0,
+    "page_speed_signals": 0.7,
+    "trustworthiness": 0.4,
+    "uniqueness": 0.42
+  },
+  "strengths": [
+    "Page speed signals are reasonably good, which can improve accessibility and engagement.",
+    "Structured data is present, improving machine readability and entity understanding.",
+    "Metadata freshness is enabled, which helps AI systems detect recently updated content.",
+    "Mobile friendliness is strong, supporting good user experience and crawlability on mobile-first systems.",
+    "Readability is moderate, giving the page a baseline level of fluency for AI extraction."
+  ],
+  "weaknesses": [
+    "Citation density and statistical evidence are both absent, reducing credibility and AI citation potential.",
+    "Semantic HTML is missing, making it harder for AI systems to parse heading structure and content hierarchy.",
+    "Expertise signals and topical authority are very weak, so the page lacks subject-matter trust signals.",
+    "Content depth is extremely low, limiting the page’s ability to answer nuanced search intents.",
+    "Internal linking, multimedia integration, and trustworthiness are all weak, which limits contextual relevance and authority."
+  ],
+  "recommendations": [
+    {
+      "priority": "high",
+      "category": "Citations & References",
+      "title": "Add authoritative citations",
+      "description": "Include inline citations to peer-reviewed studies, official statistics, and recognized authorities. Pages with strong citation density see 30-40% visibility improvements in generative engine results.",
+      "expected_impact": "30-40% visibility improvement",
+      "research_basis": "GEO paper (arXiv:2311.09735)"
+    },
+    {
+      "priority": "high",
+      "category": "Quantitative Content",
+      "title": "Add quantitative statistics",
+      "description": "Incorporate concrete numbers, percentages, and data points. Generative engines strongly favor content backed by quantitative evidence.",
+      "expected_impact": "30-40% visibility improvement",
+      "research_basis": "GEO paper (arXiv:2311.09735)"
+    },
+    {
+      "priority": "medium",
+      "category": "Technical SEO",
+      "title": "Use semantic HTML5 elements",
+      "description": "Replace generic <div> wrappers with <article>, <section>, <nav>, <aside>, and <header>/<footer> to communicate document structure to crawlers.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "E-E-A-T Signals",
+      "title": "Add author attribution and credentials",
+      "description": "Display author bios, link to professional profiles, and reference first-hand experience. AI engines use expertise signals when selecting sources.",
+      "expected_impact": "10-20% visibility improvement",
+      "research_basis": "GEO-16 paper (arXiv:2509.10762)"
+    },
+    {
+      "priority": "medium",
+      "category": "Multimedia",
+      "title": "Add images with descriptive captions",
+      "description": "Include relevant images, diagrams, or infographics with detailed alt text and visible captions. Multimodal GEO research shows these significantly boost AI visibility.",
+      "expected_impact": "15-25% visibility improvement",
+      "research_basis": "Multimodal GEO paper (arXiv:2511.04080)"
+    }
+  ],
+  "competitor_insights": [],
+  "pages_analyzed": 1,
+  "site_type": "general",
+  "site_type_recommendations": [
+    "Add authoritative citations and sources",
+    "Include quantitative statistics and data",
+    "Improve content structure with clear headings",
+    "Add author attribution and expertise signals"
+  ]
+}
