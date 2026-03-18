@@ -8,6 +8,7 @@ import json
 import logging
 import os
 import re
+import time
 from typing import Any
 
 from openai import AsyncOpenAI
@@ -16,6 +17,22 @@ from geo_optimizer.config import get_config
 from geo_optimizer.prompts import load_prompt
 
 logger = logging.getLogger(__name__)
+
+# Initialize Logfire observability
+def _init_observability() -> bool:
+    """Initialize observability tools. Returns True if Logfire is available."""
+    try:
+        from geo_optimizer.observability import configure_logfire, instrument_openai
+
+        configure_logfire()
+        instrument_openai()
+        return True
+    except Exception as e:
+        logger.debug("Logfire not available: %s", e)
+        return False
+
+
+_logfire_enabled = _init_observability()
 
 
 class LLMClient:
@@ -69,6 +86,10 @@ class LLMClient:
         # They also require max_completion_tokens instead of max_tokens.
         is_reasoning_model = self.model.startswith("gpt-5") or self.model.startswith("o")
 
+        start_time = time.monotonic()
+        success = False
+        error_msg = None
+
         for attempt in range(1, max_attempts + 1):
             try:
                 kwargs: dict = {
@@ -85,13 +106,40 @@ class LLMClient:
                     self.total_prompt_tokens += response.usage.prompt_tokens
                     self.total_completion_tokens += response.usage.completion_tokens
 
+                    # Log to Logfire
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=self.model,
+                            task="chat",
+                            prompt_tokens=response.usage.prompt_tokens,
+                            completion_tokens=response.usage.completion_tokens,
+                            duration_ms=duration_ms,
+                            success=True,
+                        )
+
+                success = True
                 return response.choices[0].message.content or ""
 
-            except Exception:
+            except Exception as e:
+                error_msg = str(e)
                 if attempt == max_attempts:
                     logger.exception(
                         "LLM chat request failed after %d attempts", max_attempts
                     )
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=self.model,
+                            task="chat",
+                            duration_ms=duration_ms,
+                            success=False,
+                            error=error_msg,
+                        )
                     raise
                 backoff = 2 ** (attempt - 1)
                 logger.warning(
@@ -135,6 +183,10 @@ class LLMClient:
         effective_effort = reasoning_effort if reasoning_effort else task_cfg.reasoning_effort
         max_attempts = cfg.max_attempts
 
+        start_time = time.monotonic()
+        success = False
+        error_msg = None
+
         for attempt in range(1, max_attempts + 1):
             try:
                 response = await self._client.responses.create(
@@ -147,13 +199,40 @@ class LLMClient:
                     self.total_prompt_tokens += response.usage.input_tokens
                     self.total_completion_tokens += response.usage.output_tokens
 
+                    # Log to Logfire
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=effective_model,
+                            task="think",
+                            prompt_tokens=response.usage.input_tokens,
+                            completion_tokens=response.usage.output_tokens,
+                            duration_ms=duration_ms,
+                            success=True,
+                        )
+
+                success = True
                 return response.output_text or ""
 
-            except Exception:
+            except Exception as e:
+                error_msg = str(e)
                 if attempt == max_attempts:
                     logger.exception(
                         "Responses API request failed after %d attempts", max_attempts
                     )
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=effective_model,
+                            task="think",
+                            duration_ms=duration_ms,
+                            success=False,
+                            error=error_msg,
+                        )
                     raise
                 backoff = 2 ** (attempt - 1)
                 logger.warning(
@@ -163,6 +242,8 @@ class LLMClient:
                     backoff,
                 )
                 await asyncio.sleep(backoff)
+
+        raise RuntimeError("Exhausted retries")  # pragma: no cover
 
         raise RuntimeError("Exhausted retries")  # pragma: no cover
 
@@ -199,14 +280,18 @@ class LLMClient:
         """
         cfg = get_config().llm
         max_attempts = cfg.max_attempts
+        effective_model = model or cfg.page_analysis.model
 
         # Build reasoning param only if an effort level is provided.
         reasoning_param = {"effort": reasoning_effort, "summary": "auto"} if reasoning_effort else None
 
+        start_time = time.monotonic()
+        task_name = tool.get("name", "unknown")
+
         for attempt in range(1, max_attempts + 1):
             try:
                 kwargs: dict[str, Any] = {
-                    "model": model or cfg.page_analysis.model,
+                    "model": effective_model,
                     "instructions": instructions,
                     "input": prompt,
                     "tools": [tool],
@@ -223,6 +308,20 @@ class LLMClient:
                     self.total_prompt_tokens += response.usage.input_tokens
                     self.total_completion_tokens += response.usage.output_tokens
 
+                    # Log to Logfire
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=effective_model,
+                            task=task_name,
+                            prompt_tokens=response.usage.input_tokens,
+                            completion_tokens=response.usage.output_tokens,
+                            duration_ms=duration_ms,
+                            success=True,
+                        )
+
                 # Extract the function call from the response output
                 for item in response.output:
                     if item.type == "function_call":
@@ -232,11 +331,22 @@ class LLMClient:
                     f"No function call in response for tool '{tool['name']}'"
                 )
 
-            except Exception:
+            except Exception as e:
                 if attempt == max_attempts:
                     logger.exception(
                         "Function call request failed after %d attempts", max_attempts
                     )
+                    if _logfire_enabled:
+                        from geo_optimizer.observability import trace_llm_call
+
+                        duration_ms = (time.monotonic() - start_time) * 1000
+                        trace_llm_call(
+                            model=effective_model,
+                            task=task_name,
+                            duration_ms=duration_ms,
+                            success=False,
+                            error=str(e),
+                        )
                     raise
                 backoff = 2 ** (attempt - 1)
                 logger.warning(

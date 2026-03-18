@@ -1,3 +1,6 @@
+# Logfire credentials (contains write token)
+.logfire/logfire_credentials.json
+
 # Python
 __pycache__/
 *.pyc
