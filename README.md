@@ -220,7 +220,7 @@ uv run pytest tests/ -v
 
 ## References
 
-This tool encodes findings from 7 peer-reviewed papers on Generative Engine Optimization. Full paper summaries are available in the [`papers/`](papers/) directory.
+This tool encodes findings from 7 Generative Engine Optimization research papers (a mix of peer-reviewed publications and preprints). Full paper summaries are available in the [`papers/`](papers/) directory.
 
 ### [1] GEO: Generative Engine Optimization
 **Aggarwal, P., Murahari, V., Rajpurohit, T., et al.** (2023)

@@ -60,6 +60,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "30-40% visibility improvement",
         "research_basis": "GEO paper (arXiv:2311.09735)",
+        "research_link": "https://arxiv.org/abs/2311.09735",
     },
     {
         "metric": "statistical_evidence",
@@ -73,6 +74,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "30-40% visibility improvement",
         "research_basis": "GEO paper (arXiv:2311.09735)",
+        "research_link": "https://arxiv.org/abs/2311.09735",
     },
     {
         "metric": "structured_data",
@@ -86,6 +88,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "15-30% visibility improvement",
         "research_basis": "GEO-16 paper (arXiv:2509.10762)",
+        "research_link": "https://arxiv.org/abs/2509.10762",
     },
     {
         "metric": "semantic_html",
@@ -99,6 +102,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "10-20% visibility improvement",
         "research_basis": "GEO-16 paper (arXiv:2509.10762)",
+        "research_link": "https://arxiv.org/abs/2509.10762",
     },
     {
         "metric": "metadata_freshness",
@@ -112,6 +116,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "10-20% visibility improvement",
         "research_basis": "GEO-16 paper (arXiv:2509.10762)",
+        "research_link": "https://arxiv.org/abs/2509.10762",
     },
     {
         "metric": "readability",
@@ -126,6 +131,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "15-30% visibility improvement",
         "research_basis": "GEO paper (arXiv:2311.09735)",
+        "research_link": "https://arxiv.org/abs/2311.09735",
     },
     {
         "metric": "expertise_signals",
@@ -139,6 +145,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "10-20% visibility improvement",
         "research_basis": "GEO-16 paper (arXiv:2509.10762)",
+        "research_link": "https://arxiv.org/abs/2509.10762",
     },
     {
         "metric": "multimedia_integration",
@@ -153,6 +160,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "15-25% visibility improvement",
         "research_basis": "Multimodal GEO paper (arXiv:2511.04080)",
+        "research_link": "https://arxiv.org/abs/2511.04080",
     },
     {
         "metric": "uniqueness",
@@ -167,6 +175,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
         ),
         "expected_impact": "10-20% visibility improvement",
         "research_basis": "AutoGEO paper (arXiv:2510.11438)",
+        "research_link": "https://arxiv.org/abs/2510.11438",
     },
 ]
 
@@ -324,7 +333,12 @@ class ReportGenerator:
                 _a("")
                 _a(f"**Category:** {rec.get('category', 'General')}  ")
                 _a(f"**Expected Impact:** {rec.get('expected_impact', 'N/A')}  ")
-                _a(f"**Research Basis:** {rec.get('research_basis', 'N/A')}")
+                basis = rec.get("research_basis", "N/A")
+                basis_link = rec.get("research_link")
+                if basis_link:
+                    _a(f"**Research Basis:** [{basis}]({basis_link})")
+                else:
+                    _a(f"**Research Basis:** {basis}")
                 _a("")
                 _a(rec.get("description", ""))
                 _a("")
@@ -340,28 +354,41 @@ class ReportGenerator:
         # Methodology
         _a("## Methodology")
         _a("")
+        research_snapshot_date = report.generated_at.split("T")[0] if report.generated_at else "unknown"
+        _a(f"**Research Snapshot Date:** {research_snapshot_date} (UTC)  ")
+        _a("**Evidence Status:** Mixed maturity (peer-reviewed + preprint sources)")
+        _a("")
         _a(
             "This report is generated using research-backed GEO techniques from "
             "the following academic papers:"
         )
         _a("")
         _a(
-            "1. **GEO: Generative Engine Optimization** (arXiv:2311.09735) -- "
+            "1. **GEO: Generative Engine Optimization** "
+            "([arXiv:2311.09735](https://arxiv.org/abs/2311.09735)) -- "
             "foundational strategies such as citation addition, statistics, "
             "and fluency optimization."
         )
         _a(
-            "2. **GEO-16 Framework** (arXiv:2509.10762) -- 16-pillar technical "
+            "2. **GEO-16 Framework** "
+            "([arXiv:2509.10762](https://arxiv.org/abs/2509.10762)) -- 16-pillar technical "
             "scoring covering structured data, semantic HTML, metadata freshness, "
             "and expertise signals."
         )
         _a(
-            "3. **Multimodal GEO** (arXiv:2511.04080) -- impact of images, "
+            "3. **Multimodal GEO** "
+            "([arXiv:2511.04080](https://arxiv.org/abs/2511.04080)) -- impact of images, "
             "captions, and multimedia on AI engine visibility."
         )
         _a(
-            "4. **AutoGEO** (arXiv:2510.11438) -- automated optimization with "
+            "4. **AutoGEO** "
+            "([arXiv:2510.11438](https://arxiv.org/abs/2510.11438)) -- automated optimization with "
             "emphasis on content uniqueness and differentiation."
+        )
+        _a(
+            "5. **Citation Failure** "
+            "([arXiv:2510.20303](https://arxiv.org/abs/2510.20303)) -- analysis of citation "
+            "failure modes and efficient mitigation strategies in retrieval-augmented systems."
         )
         _a("")
 
@@ -448,10 +475,15 @@ class ReportGenerator:
             border = {"high": "red", "medium": "yellow", "low": "blue"}[priority]
             rec_lines: list[str] = []
             for rec in group:
+                basis = rec.get("research_basis", "N/A")
+                basis_link = rec.get("research_link")
+                basis_line = f"  Basis:  {basis}"
+                if basis_link:
+                    basis_line += f" ({basis_link})"
                 rec_lines.append(
                     f"[bold]{rec['title']}[/bold]  ({rec.get('category', '')})\n"
                     f"  Impact: {rec.get('expected_impact', 'N/A')}\n"
-                    f"  Basis:  {rec.get('research_basis', 'N/A')}\n"
+                    f"{basis_line}\n"
                     f"  {rec.get('description', '')}\n"
                 )
             console.print(
@@ -618,6 +650,7 @@ class ReportGenerator:
                         "description": template["description"],
                         "expected_impact": template["expected_impact"],
                         "research_basis": template["research_basis"],
+                        "research_link": template.get("research_link"),
                     }
                 )
         return recs
