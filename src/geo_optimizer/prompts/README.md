@@ -19,7 +19,7 @@ Variables use Jinja2 syntax: `{{ variable_name }}`. Standard Jinja2 features (co
 
 Templates come in pairs: a `*_system.j2` (system/instructions prompt) and a `*_eval.j2` or unnamed variant (user prompt with variables).
 
-### Analysis pipeline (gpt-5-mini via Chat Completions API)
+### Analysis pipeline templates
 
 | Template | Purpose | Variables |
 |----------|---------|-----------|
@@ -48,7 +48,7 @@ Edit any `.j2` file directly. Changes take effect on the next run with no code c
 
 Things to keep in mind:
 
-- **Strategy scoring** templates must instruct the LLM to return valid JSON with the exact strategy keys listed in `analyzer.py:GEO_STRATEGIES`
+- **Strategy scoring** templates must instruct the model to return valid JSON with the exact keys expected by the consuming code and tests
 - **SWOT** templates must return JSON with `strengths`, `weaknesses`, `opportunities` keys
 - **Query** templates must return a JSON array of strings
 - **Enhance analysis** templates must return `metric_name: 0.X` lines (one per line)

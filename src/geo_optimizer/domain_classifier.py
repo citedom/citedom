@@ -169,8 +169,6 @@ class DomainClassifier:
 
     async def _llm_classify(self, domain: str) -> DomainClassification:
         """Use LLM to classify an unknown domain."""
-        from geo_optimizer.prompts import load_prompt
-
         tool = {
             "type": "function",
             "name": "classify_domain",

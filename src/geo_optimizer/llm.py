@@ -245,8 +245,6 @@ class LLMClient:
 
         raise RuntimeError("Exhausted retries")  # pragma: no cover
 
-        raise RuntimeError("Exhausted retries")  # pragma: no cover
-
     # ------------------------------------------------------------------
     # Responses API — function calling
     # ------------------------------------------------------------------

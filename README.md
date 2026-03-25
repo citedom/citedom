@@ -56,7 +56,7 @@ uv run geo-optimizer analyze <url> [options]
 | `--pages`, `-p` | `0` (all) | Max pages to analyze. `0` = all discovered pages |
 | `--output`, `-o` | — | Additional path to save the markdown report |
 | `--stealth/--no-stealth` | `--stealth` | Use Steel residential proxy for scraping |
-| `--model`, `-m` | `gpt-5-mini` | OpenAI model for fast analysis tasks |
+| `--model`, `-m` | `gpt-5.4-mini` | OpenAI model for fast analysis tasks |
 | `--verbose`, `-v` | off | Enable debug logging |
 | `--config` | — | Path to custom `config.yaml` file |
 
@@ -179,7 +179,8 @@ geo-optimizer/
 ├── config.yaml                    # All tunable parameters
 ├── domain_cache/
 │   └── classifications.json        # LLM-classified domains (committed)
-├── runs/                           # Analysis outputs (gitignored)
+├── examples/                       # Example generated reports
+├── runs/                           # Per-run analysis outputs (new runs ignored locally)
 └── src/geo_optimizer/
     ├── cli.py                      # Typer CLI with analyze/quick commands
     ├── scraper.py                  # Steel CLI integration + BeautifulSoup parsing
