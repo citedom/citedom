@@ -6,6 +6,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import subprocess
 from urllib.parse import urljoin, urlparse
 
@@ -13,6 +14,8 @@ import warnings
 
 import httpx
 import trafilatura
+
+DISABLE_STEEL = os.environ.get("DISABLE_STEEL", "").lower() in ("1", "true", "yes")
 
 from geo_optimizer.config import get_config
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
@@ -45,7 +48,7 @@ def _run_steel(url: str, stealth: bool = True, fmt: str | None = None) -> dict:
     When no format is specified (default markdown), ``data.content`` is the markdown string.
     """
     cmd = ["steel", "scrape", url, "--json"]
-    if stealth:
+    if stealth and os.environ.get("STEEL_USE_PROXY", "").lower() in ("1", "true", "yes"):
         cmd.append("--use-proxy")
     if fmt:
         cmd.extend(["--format", fmt])
@@ -138,31 +141,48 @@ async def scrape_url(url: str, stealth: bool = True) -> ScrapeResult:
     """
     loop = asyncio.get_event_loop()
 
-    # Fetch markdown content (default format)
-    # Steel returns: data.content = {markdown: "..."} or data.content = "..."
-    md_output = await loop.run_in_executor(None, _run_steel, url, stealth, None)
-    md_content = md_output.get("content", "")
-    if isinstance(md_content, dict):
-        markdown = md_content.get("markdown", "") or md_content.get("html", "")
-    elif isinstance(md_content, str):
-        markdown = md_content
-    else:
-        markdown = ""
+    html = ""
+    markdown = ""
+    status_code = 0
 
-    # Fetch HTML content for structural analysis
-    # Steel returns: data.content = {html: "..."}
-    html_output = await loop.run_in_executor(None, _run_steel, url, stealth, "html")
-    html_content = html_output.get("content", "")
-    if isinstance(html_content, dict):
-        html = html_content.get("html", "")
-    elif isinstance(html_content, str):
-        html = html_content
-    else:
-        html = ""
+    if not DISABLE_STEEL:
+        # Fetch markdown content (default format)
+        md_output = await loop.run_in_executor(None, _run_steel, url, stealth, None)
+        md_content = md_output.get("content", "")
+        if isinstance(md_content, dict):
+            markdown = md_content.get("markdown", "") or md_content.get("html", "")
+        elif isinstance(md_content, str):
+            markdown = md_content
 
-    # Status code is in metadata
-    metadata = html_output.get("metadata", {}) or md_output.get("metadata", {})
-    status_code = metadata.get("statusCode", 0) if isinstance(metadata, dict) else 0
+        # Fetch HTML content for structural analysis
+        html_output = await loop.run_in_executor(None, _run_steel, url, stealth, "html")
+        html_content = html_output.get("content", "")
+        if isinstance(html_content, dict):
+            html = html_content.get("html", "")
+        elif isinstance(html_content, str):
+            html = html_content
+
+        # Status code is in metadata
+        metadata = html_output.get("metadata", {}) or md_output.get("metadata", {})
+        status_code = metadata.get("statusCode", 0) if isinstance(metadata, dict) else 0
+
+    # Fallback: if Steel failed, use httpx + trafilatura
+    if not html:
+        logger.info("Steel unavailable, falling back to httpx for %s", url)
+        try:
+            cfg = get_config().scraping
+            async with httpx.AsyncClient(
+                timeout=cfg.http_timeout,
+                follow_redirects=True,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; GEOOptimizer/1.0)"},
+            ) as client:
+                resp = await client.get(url)
+                html = resp.text
+                status_code = resp.status_code
+                if not markdown:
+                    markdown = trafilatura.extract(html, include_links=True, include_tables=True) or ""
+        except Exception as exc:
+            logger.warning("httpx fallback also failed for %s: %s", url, exc)
 
     if not html:
         logger.warning("No HTML content retrieved for %s", url)
@@ -174,7 +194,7 @@ async def scrape_url(url: str, stealth: bool = True) -> ScrapeResult:
         url=url,
         title=_extract_title(soup),
         html=html,
-        markdown=markdown,
+        markdown=markdown or (trafilatura.extract(html, include_links=True, include_tables=True) or ""),
         meta_description=_extract_meta_description(soup),
         headings=_extract_headings(soup),
         structured_data=_extract_structured_data(soup),

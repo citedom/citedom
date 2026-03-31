@@ -7,12 +7,14 @@ import logging
 from typing import Any, Protocol
 from urllib.parse import urlparse
 
+from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 
 from geo_optimizer.config import get_config
 from geo_optimizer.domain_classifier import get_classifier
 from geo_optimizer.metrics import GEO16Score, evaluate_geo16
 from geo_optimizer.prompts import load_prompt
+from geo_optimizer.scraper import _extract_title
 
 logger = logging.getLogger(__name__)
 
@@ -47,6 +49,10 @@ class ContentAnalysis(BaseModel):
 
     url: str
     domain: str
+    page_title: str = Field(
+        default="",
+        description="HTML document title from the analyzed page.",
+    )
     geo16: GEO16Score
     strengths: list[str] = Field(default_factory=list)
     weaknesses: list[str] = Field(default_factory=list)
@@ -218,6 +224,11 @@ class GEOAnalyzer:
         html: str = scrape_result.get("html", "")
         domain = urlparse(url).netloc
 
+        page_title = ""
+        if html.strip():
+            soup = BeautifulSoup(html, "html.parser")
+            page_title = _extract_title(soup)
+
         # Initialize domain classifier with LLM for smart citation detection
         get_classifier(self._llm)
 
@@ -241,6 +252,7 @@ class GEOAnalyzer:
         return ContentAnalysis(
             url=url,
             domain=domain,
+            page_title=page_title,
             geo16=geo16,
             strengths=swot.get("strengths", []),
             weaknesses=swot.get("weaknesses", []),
