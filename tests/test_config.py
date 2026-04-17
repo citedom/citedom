@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from geo_optimizer.config import Settings, get_config, load_config, reset_config
+from citedom.config import Settings, get_config, load_config, reset_config
 
 
 @pytest.fixture(autouse=True)

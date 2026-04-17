@@ -13,8 +13,8 @@ from typing import Any
 
 from openai import AsyncOpenAI
 
-from geo_optimizer.config import get_config
-from geo_optimizer.prompts import load_prompt
+from citedom.config import get_config
+from citedom.prompts import load_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -22,7 +22,7 @@ logger = logging.getLogger(__name__)
 def _init_observability() -> bool:
     """Initialize observability tools. Returns True if Logfire is available."""
     try:
-        from geo_optimizer.observability import configure_logfire, instrument_openai
+        from citedom.observability import configure_logfire, instrument_openai
 
         configure_logfire()
         instrument_openai()
@@ -108,7 +108,7 @@ class LLMClient:
 
                     # Log to Logfire
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(
@@ -130,7 +130,7 @@ class LLMClient:
                         "LLM chat request failed after %d attempts", max_attempts
                     )
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(
@@ -201,7 +201,7 @@ class LLMClient:
 
                     # Log to Logfire
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(
@@ -223,7 +223,7 @@ class LLMClient:
                         "Responses API request failed after %d attempts", max_attempts
                     )
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(
@@ -308,7 +308,7 @@ class LLMClient:
 
                     # Log to Logfire
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(
@@ -335,7 +335,7 @@ class LLMClient:
                         "Function call request failed after %d attempts", max_attempts
                     )
                     if _logfire_enabled:
-                        from geo_optimizer.observability import trace_llm_call
+                        from citedom.observability import trace_llm_call
 
                         duration_ms = (time.monotonic() - start_time) * 1000
                         trace_llm_call(

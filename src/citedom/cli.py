@@ -1,4 +1,4 @@
-# ABOUTME: CLI entry point for the geo-optimizer tool using Typer and Rich.
+# ABOUTME: CLI entry point for the citedom tool using Typer and Rich.
 # ABOUTME: Provides `analyze` and `quick` commands for GEO website analysis.
 
 from __future__ import annotations
@@ -14,17 +14,17 @@ from rich.console import Console
 from rich.panel import Panel
 from rich.progress import Progress, SpinnerColumn, TextColumn
 
-from geo_optimizer.analyzer import ContentAnalysis, GEOAnalyzer
-from geo_optimizer.config import get_config, load_config, reset_config
-from geo_optimizer.llm import LLMClient
-from geo_optimizer.prompts import load_prompt
-from geo_optimizer.report import GEOReport, ReportGenerator
-from geo_optimizer.run_context import RunContext
-from geo_optimizer.scraper import ScrapeResult, discover_urls, scrape_sitemap, scrape_url
+from citedom.analyzer import ContentAnalysis, GEOAnalyzer
+from citedom.config import get_config, load_config, reset_config
+from citedom.llm import LLMClient
+from citedom.prompts import load_prompt
+from citedom.report import GEOReport, ReportGenerator
+from citedom.run_context import RunContext
+from citedom.scraper import ScrapeResult, discover_urls, scrape_sitemap, scrape_url
 
 console = Console()
 app = typer.Typer(
-    name="geo-optimizer",
+    name="citedom",
     help="Research-backed Generative Engine Optimization analyzer.",
     add_completion=False,
     no_args_is_help=True,
@@ -43,7 +43,7 @@ def _print_banner() -> None:
     console.print()
     console.print(
         Panel(
-            "[bold cyan]GEO Optimizer[/bold cyan]\n"
+            "[bold cyan]Citedom[/bold cyan]\n"
             "[dim]Research-backed AI Search Visibility Analyzer[/dim]\n"
             "[dim]Analysis: gpt-5.4-mini | Report: gpt-5.4 (reasoning)[/dim]\n"
             "[dim]Powered by arXiv:2311.09735 | arXiv:2509.10762 | arXiv:2511.04080[/dim]",
@@ -187,7 +187,7 @@ async def _run_analysis(
 def _load_custom_config(config_path: Path | None) -> None:
     """Load a custom config.yaml if provided, replacing the singleton."""
     if config_path is not None:
-        import geo_optimizer.config as _cfg_mod
+        import citedom.config as _cfg_mod
 
         reset_config()
         _cfg_mod._cached_config = load_config(config_path)
@@ -288,6 +288,6 @@ def quick(
         console.print(f"[green]Report also saved to {output}[/green]")
 
 
-# Allow running as `python -m geo_optimizer.cli`
+# Allow running as `python -m citedom.cli`
 if __name__ == "__main__":
     app()

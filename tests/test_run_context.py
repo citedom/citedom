@@ -4,7 +4,7 @@
 import json
 from pathlib import Path
 
-from geo_optimizer.run_context import RunContext, _url_to_slug
+from citedom.run_context import RunContext, _url_to_slug
 
 
 class TestUrlToSlug:

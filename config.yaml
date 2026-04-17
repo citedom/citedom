@@ -1,4 +1,4 @@
-# ABOUTME: Central configuration file for all tunable GEO Optimizer parameters.
+# ABOUTME: Central configuration file for all tunable Citedom parameters.
 # ABOUTME: Domain classifications are in domain_cache/classifications.json (LLM + presets).
 
 llm:

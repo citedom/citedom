@@ -1,5 +1,5 @@
 [project]
-name = "geo-optimizer"
+name = "citedom"
 version = "0.1.0"
 description = "Research-backed Generative Engine Optimization (GEO/AEO/C-SEO) analyzer and report generator"
 requires-python = ">=3.12"
@@ -20,14 +20,14 @@ dependencies = [
 ]
 
 [project.scripts]
-geo-optimizer = "geo_optimizer.cli:app"
+citedom = "citedom.cli:app"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/geo_optimizer"]
+packages = ["src/citedom"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

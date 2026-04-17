@@ -1,7 +1,7 @@
 # ABOUTME: Unit tests for the GEO-16 quality metrics evaluation.
 # ABOUTME: Tests each pillar's heuristic detection using real sample HTML.
 
-from geo_optimizer.metrics import evaluate_geo16, GEO16Score
+from citedom.metrics import evaluate_geo16, GEO16Score
 
 
 SAMPLE_HTML_GOOD = """

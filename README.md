@@ -1,4 +1,4 @@
-# GEO Optimizer
+# Citedom
 
 Research-backed Generative Engine Optimization (GEO / AEO / C-SEO) analyzer. Evaluates any website's visibility in AI-powered search engines like ChatGPT, Perplexity, Google AI Overviews, and Bing Copilot, then generates a prioritized report with actionable, research-cited recommendations.
 
@@ -6,17 +6,17 @@ Research-backed Generative Engine Optimization (GEO / AEO / C-SEO) analyzer. Eva
 
 ```bash
 # Install
-cd geo-optimizer
+cd citedom
 uv sync
 
 # Quick single-page analysis
-uv run geo-optimizer quick https://steel.dev
+uv run citedom quick https://steel.dev
 
 # Full site analysis (all discovered pages, parallel scraping)
-uv run geo-optimizer analyze https://steel.dev
+uv run citedom analyze https://steel.dev
 
 # Cap to 10 pages, save report
-uv run geo-optimizer analyze https://steel.dev --pages 10 -o report.md
+uv run citedom analyze https://steel.dev --pages 10 -o report.md
 ```
 
 ### Requirements
@@ -48,7 +48,7 @@ URL → Steel scrape → GEO-16 evaluation → LLM analysis → Research-backed 
 ### `analyze` — full site analysis
 
 ```bash
-uv run geo-optimizer analyze <url> [options]
+uv run citedom analyze <url> [options]
 ```
 
 | Option | Default | Description |
@@ -63,7 +63,7 @@ uv run geo-optimizer analyze <url> [options]
 ### `quick` — single-page analysis
 
 ```bash
-uv run geo-optimizer quick <url> [options]
+uv run citedom quick <url> [options]
 ```
 
 Same options as `analyze` minus `--pages`. Scrapes only the given URL with no sitemap discovery.
@@ -78,7 +78,7 @@ cp config.yaml my-config.yaml
 
 # Edit as needed (e.g. change model, adjust weights)
 # Then pass it to either command
-uv run geo-optimizer quick https://steel.dev --config my-config.yaml
+uv run citedom quick https://steel.dev --config my-config.yaml
 ```
 
 Only the values you include in your custom YAML are overridden — everything else uses defaults.
@@ -175,13 +175,13 @@ The analyzer detects site type and provides tailored recommendations:
 ## Architecture
 
 ```
-geo-optimizer/
+citedom/
 ├── config.yaml                    # All tunable parameters
 ├── domain_cache/
 │   └── classifications.json        # LLM-classified domains (committed)
 ├── examples/                       # Example generated reports
 ├── runs/                           # Per-run analysis outputs (new runs ignored locally)
-└── src/geo_optimizer/
+└── src/citedom/
     ├── cli.py                      # Typer CLI with analyze/quick commands
     ├── scraper.py                  # Steel CLI integration + BeautifulSoup parsing
     ├── metrics.py                  # GEO-16 heuristic evaluation (16 pillar scorers)

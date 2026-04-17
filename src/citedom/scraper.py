@@ -17,7 +17,7 @@ import trafilatura
 
 DISABLE_STEEL = os.environ.get("DISABLE_STEEL", "").lower() in ("1", "true", "yes")
 
-from geo_optimizer.config import get_config
+from citedom.config import get_config
 from bs4 import BeautifulSoup, XMLParsedAsHTMLWarning
 from pydantic import BaseModel, Field
 
@@ -174,7 +174,7 @@ async def scrape_url(url: str, stealth: bool = True) -> ScrapeResult:
             async with httpx.AsyncClient(
                 timeout=cfg.http_timeout,
                 follow_redirects=True,
-                headers={"User-Agent": "Mozilla/5.0 (compatible; GEOOptimizer/1.0)"},
+                headers={"User-Agent": "Mozilla/5.0 (compatible; Citedom/1.0)"},
             ) as client:
                 resp = await client.get(url)
                 html = resp.text

@@ -1,13 +1,13 @@
 # Prompt Templates
 
-All LLM prompts used by geo-optimizer live here as Jinja2 (`.j2`) templates. No prompts are hardcoded in Python source files.
+All LLM prompts used by citedom live here as Jinja2 (`.j2`) templates. No prompts are hardcoded in Python source files.
 
 ## How it works
 
 Templates are loaded via `load_prompt()` from `__init__.py`:
 
 ```python
-from geo_optimizer.prompts import load_prompt
+from citedom.prompts import load_prompt
 
 system = load_prompt("strategy_system.j2")
 prompt = load_prompt("strategy_eval.j2", url="https://example.com", content="...")

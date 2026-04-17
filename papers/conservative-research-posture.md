@@ -43,7 +43,7 @@ Those are the most direct path to bloating the codebase.
 Only adopt changes that fit existing seams:
 
 - `README.md`: wording, evidence maturity, source quality
-- `src/geo_optimizer/report.py`: recommendation phrasing, citations, evidence notes
+- `src/citedom/report.py`: recommendation phrasing, citations, evidence notes
 - prompts: small wording corrections, not new workflows
 - tests: only enough to lock in corrected behavior
 

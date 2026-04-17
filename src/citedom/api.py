@@ -11,16 +11,16 @@ from urllib.parse import urlparse
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from geo_optimizer.analyzer import ContentAnalysis, GEOAnalyzer
-from geo_optimizer.config import get_config
-from geo_optimizer.llm import LLMClient
-from geo_optimizer.report import GEOReport, ReportGenerator
-from geo_optimizer.scraper import ScrapeResult, discover_urls, scrape_url
+from citedom.analyzer import ContentAnalysis, GEOAnalyzer
+from citedom.config import get_config
+from citedom.llm import LLMClient
+from citedom.report import GEOReport, ReportGenerator
+from citedom.scraper import ScrapeResult, discover_urls, scrape_url
 
 logger = logging.getLogger(__name__)
 
 app = FastAPI(
-    title="GEO Optimizer API",
+    title="Citedom API",
     description="Research-backed Generative Engine Optimization analyzer",
     version="0.1.0",
 )

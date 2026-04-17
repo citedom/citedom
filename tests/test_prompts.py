@@ -1,7 +1,7 @@
 # ABOUTME: Unit tests for the Jinja2 prompt template loader.
 # ABOUTME: Verifies all templates load and render with expected variables.
 
-from geo_optimizer.prompts import load_prompt
+from citedom.prompts import load_prompt
 
 
 class TestLoadPrompt:

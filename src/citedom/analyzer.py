@@ -10,11 +10,11 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 
-from geo_optimizer.config import get_config
-from geo_optimizer.domain_classifier import get_classifier
-from geo_optimizer.metrics import GEO16Score, evaluate_geo16
-from geo_optimizer.prompts import load_prompt
-from geo_optimizer.scraper import _extract_title
+from citedom.config import get_config
+from citedom.domain_classifier import get_classifier
+from citedom.metrics import GEO16Score, evaluate_geo16
+from citedom.prompts import load_prompt
+from citedom.scraper import _extract_title
 
 logger = logging.getLogger(__name__)
 

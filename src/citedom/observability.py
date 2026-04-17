@@ -13,7 +13,7 @@ _initialized = False
 
 
 def configure_logfire() -> None:
-    """Initialize Logfire for the GEO Optimizer project.
+    """Initialize Logfire for the Citedom project.
 
     Safe to call multiple times - will only configure once.
     """

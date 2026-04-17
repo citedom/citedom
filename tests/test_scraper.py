@@ -1,7 +1,7 @@
 # ABOUTME: Unit tests for scraper HTML parsing and content extraction.
 # ABOUTME: Tests link extraction, heading extraction, and structured data parsing.
 
-from geo_optimizer.scraper import extract_page_metadata
+from citedom.scraper import extract_page_metadata
 
 
 SAMPLE_HTML = """

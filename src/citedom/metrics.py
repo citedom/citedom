@@ -8,7 +8,7 @@ from urllib.parse import urlparse
 from bs4 import BeautifulSoup, Tag
 from pydantic import BaseModel, Field, model_validator
 
-from geo_optimizer.config import get_config
+from citedom.config import get_config
 
 
 class GEO16Score(BaseModel):
@@ -122,7 +122,7 @@ def _measure_citation_density(soup: BeautifulSoup, text: str, url: str) -> float
     Uses LLM-based domain classification with JSON caching instead of hardcoded lists.
     Falls back to config-based tiered scoring if classifier not available.
     """
-    from geo_optimizer.domain_classifier import get_classifier
+    from citedom.domain_classifier import get_classifier
 
     cfg = get_config().geo16
 

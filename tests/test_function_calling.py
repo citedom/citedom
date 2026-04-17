@@ -6,7 +6,7 @@ from typing import Any
 
 import pytest
 
-from geo_optimizer.analyzer import (
+from citedom.analyzer import (
     COMPETITOR_TOOL,
     QUERIES_TOOL,
     SWOT_TOOL,
@@ -16,8 +16,8 @@ from geo_optimizer.analyzer import (
     _compute_visibility_score,
     _truncate,
 )
-from geo_optimizer.config import get_config, reset_config
-from geo_optimizer.metrics import GEO16Score
+from citedom.config import get_config, reset_config
+from citedom.metrics import GEO16Score
 
 
 @pytest.fixture(autouse=True)

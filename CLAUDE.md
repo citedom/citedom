@@ -1,25 +1,25 @@
-# GEO Optimizer
+# Citedom
 
 Research-backed Generative Engine Optimization (GEO/AEO/C-SEO) analyzer.
 
 ## Quick Start
 
 ```bash
-cd geo-optimizer
+cd citedom
 uv sync
-uv run geo-optimizer quick https://steel.dev
-uv run geo-optimizer analyze https://steel.dev --pages 5 --output report.md
+uv run citedom quick https://steel.dev
+uv run citedom analyze https://steel.dev --pages 5 --output report.md
 ```
 
 ## Architecture
 
-- `src/geo_optimizer/cli.py` - Typer CLI entry point (`analyze` and `quick` commands)
-- `src/geo_optimizer/scraper.py` - Steel CLI web scraping + BeautifulSoup parsing
-- `src/geo_optimizer/metrics.py` - GEO-16 quality pillar heuristic evaluation
-- `src/geo_optimizer/analyzer.py` - Core GEO analysis engine (LLM + heuristics)
-- `src/geo_optimizer/llm.py` - OpenAI async client with retry logic
-- `src/geo_optimizer/report.py` - Report generation (terminal + markdown)
-- `src/geo_optimizer/prompts/` - LLM evaluation prompt templates
+- `src/citedom/cli.py` - Typer CLI entry point (`analyze` and `quick` commands)
+- `src/citedom/scraper.py` - Steel CLI web scraping + BeautifulSoup parsing
+- `src/citedom/metrics.py` - GEO-16 quality pillar heuristic evaluation
+- `src/citedom/analyzer.py` - Core GEO analysis engine (LLM + heuristics)
+- `src/citedom/llm.py` - OpenAI async client with retry logic
+- `src/citedom/report.py` - Report generation (terminal + markdown)
+- `src/citedom/prompts/` - LLM evaluation prompt templates
 
 ## Environment Requirements
 

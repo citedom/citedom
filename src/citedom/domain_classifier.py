@@ -193,7 +193,7 @@ class DomainClassifier:
         }
 
         try:
-            from geo_optimizer.config import get_config
+            from citedom.config import get_config
 
             task_cfg = get_config().llm.strategy_scoring
             result = await self._llm.function_call(

@@ -14,10 +14,10 @@ from rich.panel import Panel
 from rich.table import Table
 from rich.text import Text
 
-from geo_optimizer.analyzer import ContentAnalysis
-from geo_optimizer.config import get_config
-from geo_optimizer.llm import LLMClient
-from geo_optimizer.prompts import load_prompt
+from citedom.analyzer import ContentAnalysis
+from citedom.config import get_config
+from citedom.llm import LLMClient
+from citedom.prompts import load_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -515,7 +515,7 @@ class ReportGenerator:
     @staticmethod
     def _aggregate_geo16(analyses: list[ContentAnalysis]) -> dict[str, float]:
         """Average GEO-16 pillar scores across pages."""
-        from geo_optimizer.metrics import _pillar_values
+        from citedom.metrics import _pillar_values
 
         all_pillars = [
             "metadata_freshness", "semantic_html", "structured_data", "content_depth",

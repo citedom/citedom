@@ -1,7 +1,7 @@
 # ABOUTME: Unit tests for report generation and formatting.
 # ABOUTME: Tests markdown output formatting and score categorization.
 
-from geo_optimizer.report import ReportGenerator, GEOReport
+from citedom.report import ReportGenerator, GEOReport
 
 
 class TestReportFormatting:
