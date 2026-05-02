@@ -5,7 +5,10 @@ from __future__ import annotations
 import logging
 from typing import Any
 
-import logfire
+try:
+    import logfire
+except ImportError:
+    logfire = None  # type: ignore[assignment]
 
 logger = logging.getLogger(__name__)
 
@@ -16,9 +19,12 @@ def configure_logfire() -> None:
     """Initialize Logfire for the Citedom project.
 
     Safe to call multiple times - will only configure once.
+    No-ops when logfire is not installed.
     """
     global _initialized
     if _initialized:
+        return
+    if logfire is None:
         return
 
     try:
@@ -33,7 +39,9 @@ def configure_logfire() -> None:
 
 
 def instrument_openai() -> None:
-    """Instrument OpenAI client for LLM tracing."""
+    """Instrument OpenAI client for LLM tracing. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     try:
         logfire.instrument_openai()
         logger.debug("OpenAI instrumentation enabled")
@@ -42,7 +50,9 @@ def instrument_openai() -> None:
 
 
 def instrument_httpx() -> None:
-    """Instrument httpx for HTTP request tracing."""
+    """Instrument httpx for HTTP request tracing. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     try:
         logfire.instrument_httpx()
         logger.debug("httpx instrumentation enabled")
@@ -51,14 +61,9 @@ def instrument_httpx() -> None:
 
 
 def trace_domain_classification(domain: str, category: str, weight: float, reason: str) -> None:
-    """Log a domain classification trace.
-
-    Args:
-        domain: The classified domain.
-        category: The assigned category.
-        weight: The authority weight (0.0-1.0).
-        reason: Explanation for the classification.
-    """
+    """Log a domain classification trace. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     with logfire.span(
         "domain_classification",
         domain=domain,
@@ -83,17 +88,9 @@ def trace_llm_call(
     success: bool = True,
     error: str | None = None,
 ) -> None:
-    """Log an LLM API call trace.
-
-    Args:
-        model: The model used.
-        task: The task type (e.g., "swot_analysis", "uniqueness_eval").
-        prompt_tokens: Number of prompt tokens.
-        completion_tokens: Number of completion tokens.
-        duration_ms: Call duration in milliseconds.
-        success: Whether the call succeeded.
-        error: Error message if failed.
-    """
+    """Log an LLM API call trace. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     with logfire.span(
         "llm_call",
         model=model,
@@ -120,13 +117,9 @@ def trace_llm_call(
 
 
 def trace_page_analysis(url: str, score: float, pillars_passed: int) -> None:
-    """Log a page analysis trace.
-
-    Args:
-        url: The analyzed page URL.
-        score: The AI visibility score (0-100).
-        pillars_passed: Number of GEO-16 pillars passing threshold.
-    """
+    """Log a page analysis trace. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     with logfire.span(
         "page_analysis",
         url=url,
@@ -142,14 +135,9 @@ def trace_page_analysis(url: str, score: float, pillars_passed: int) -> None:
 
 
 def trace_scrape(url: str, success: bool, status_code: int = 0, error: str | None = None) -> None:
-    """Log a page scrape trace.
-
-    Args:
-        url: The scraped URL.
-        success: Whether scraping succeeded.
-        status_code: HTTP status code.
-        error: Error message if failed.
-    """
+    """Log a page scrape trace. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     with logfire.span(
         "scrape",
         url=url,
@@ -167,12 +155,9 @@ def trace_scrape(url: str, success: bool, status_code: int = 0, error: str | Non
 
 
 def trace_report_generation(pages_analyzed: int, final_score: float) -> None:
-    """Log a report generation trace.
-
-    Args:
-        pages_analyzed: Number of pages analyzed.
-        final_score: Final aggregate visibility score.
-    """
+    """Log a report generation trace. No-ops when logfire is not installed."""
+    if logfire is None:
+        return
     with logfire.span(
         "report_generation",
         pages_analyzed=pages_analyzed,
@@ -187,13 +172,9 @@ def trace_report_generation(pages_analyzed: int, final_score: float) -> None:
 
 # Context manager for tracing spans
 def trace_span(name: str, **attributes: Any) -> Any:
-    """Create a traced span context manager.
+    """Create a traced span context manager. Returns a no-op context manager when logfire is not installed."""
+    if logfire is None:
+        from contextlib import nullcontext
 
-    Args:
-        name: Span name.
-        **attributes: Additional span attributes.
-
-    Returns:
-        A context manager for the span.
-    """
+        return nullcontext()
     return logfire.span(name, **attributes)
