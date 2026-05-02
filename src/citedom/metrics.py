@@ -29,7 +29,7 @@ class GEO16Score(BaseModel):
     mobile_friendliness: float = Field(default=0.0, ge=0.0, le=1.0)
     page_speed_signals: float = Field(default=0.0, ge=0.0, le=1.0)
     trustworthiness: float = Field(default=0.0, ge=0.0, le=1.0)
-    uniqueness: float = Field(default=0.0, ge=0.0, le=1.0)
+    uniqueness: float | None = Field(default=None, ge=0.0, le=1.0)
 
     # Computed aggregates
     overall_score: float = Field(default=0.0, ge=0.0, le=1.0)
@@ -44,9 +44,13 @@ class GEO16Score(BaseModel):
 
         pillar_values = _pillar_values(self)
         weighted_sum = sum(
-            pillar_values[name] * weight for name, weight in pillar_weights.items()
+            pillar_values[name] * weight
+            for name, weight in pillar_weights.items()
+            if name in pillar_values
         )
-        total_weight = sum(pillar_weights.values())
+        total_weight = sum(
+            weight for name, weight in pillar_weights.items() if name in pillar_values
+        )
         self.overall_score = round(min(weighted_sum / total_weight, 1.0), 4)
         self.pillar_count = sum(
             1 for v in pillar_values.values() if v > pillar_pass_threshold
@@ -54,9 +58,9 @@ class GEO16Score(BaseModel):
         return self
 
 
-def _pillar_values(score: GEO16Score) -> dict[str, float]:
-    """Return a dict mapping each pillar name to its numeric value (bools become 1.0/0.0)."""
-    return {
+def _pillar_values(score: GEO16Score, *, include_missing: bool = False) -> dict[str, float]:
+    """Return numeric pillar values, skipping unavailable optional pillars by default."""
+    values: dict[str, float] = {
         "metadata_freshness": 1.0 if score.metadata_freshness else 0.0,
         "semantic_html": 1.0 if score.semantic_html else 0.0,
         "structured_data": 1.0 if score.structured_data else 0.0,
@@ -72,8 +76,12 @@ def _pillar_values(score: GEO16Score) -> dict[str, float]:
         "mobile_friendliness": score.mobile_friendliness,
         "page_speed_signals": score.page_speed_signals,
         "trustworthiness": score.trustworthiness,
-        "uniqueness": score.uniqueness,
     }
+    if score.uniqueness is not None:
+        values["uniqueness"] = score.uniqueness
+    elif include_missing:
+        values["uniqueness"] = 0.0
+    return values
 
 
 # ---------------------------------------------------------------------------
@@ -379,16 +387,6 @@ def _measure_trustworthiness(soup: BeautifulSoup, url: str) -> float:
     return round(min(score, 1.0), 4)
 
 
-def _measure_uniqueness() -> float:
-    """Return placeholder uniqueness score.
-
-    The actual uniqueness is evaluated via LLM in the analyzer module
-    and updates the GEO16Score.uniqueness field after initial computation.
-    This placeholder ensures the pillar is present in the initial score.
-    """
-    return 0.5
-
-
 # ---------------------------------------------------------------------------
 # Main evaluation entry point
 # ---------------------------------------------------------------------------
@@ -424,5 +422,5 @@ def evaluate_geo16(html: str, markdown: str, url: str) -> GEO16Score:
         mobile_friendliness=_check_mobile_friendliness(soup),
         page_speed_signals=_measure_page_speed_signals(soup, html),
         trustworthiness=_measure_trustworthiness(soup, url),
-        uniqueness=_measure_uniqueness(),
+        uniqueness=None,
     )

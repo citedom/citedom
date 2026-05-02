@@ -14,7 +14,6 @@ from typing import Any
 from openai import AsyncOpenAI
 
 from citedom.config import get_config
-from citedom.prompts import load_prompt
 
 logger = logging.getLogger(__name__)
 
@@ -379,7 +378,13 @@ class LLMClient:
             temperature = geval_cfg.temperature
 
         messages = [
-            {"role": "system", "content": load_prompt("geval_system.j2")},
+            {
+                "role": "system",
+                "content": (
+                    "You are grading content quality on a 1-5 scale. "
+                    "Return only a single number between 1 and 5."
+                ),
+            },
             {"role": "user", "content": prompt},
         ]
 

@@ -5,7 +5,7 @@ from __future__ import annotations
 
 import logging
 from datetime import datetime, timezone
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field
@@ -16,8 +16,10 @@ from rich.text import Text
 
 from citedom.analyzer import ContentAnalysis
 from citedom.config import get_config
-from citedom.llm import LLMClient
 from citedom.prompts import load_prompt
+
+if TYPE_CHECKING:
+    from citedom.llm import LLMClient
 
 logger = logging.getLogger(__name__)
 
@@ -183,7 +185,7 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
 class ReportGenerator:
     """Generates a GEOReport from a list of per-page ContentAnalysis results."""
 
-    def __init__(self, llm: LLMClient) -> None:
+    def __init__(self, llm: "LLMClient | None" = None) -> None:
         self._llm = llm
 
     @staticmethod
@@ -217,7 +219,7 @@ class ReportGenerator:
 
         # Aggregate GEO-16 scores across pages
         geo16_details = self._aggregate_geo16(analyses)
-        geo16_score = self._mean(list(geo16_details.values())) if geo16_details else 0.0
+        geo16_score = self._mean([a.geo16.overall_score for a in analyses])
 
         # Use average AI visibility score from analyses
         ai_visibility = self._mean([a.ai_visibility_score for a in analyses])
@@ -232,8 +234,12 @@ class ReportGenerator:
         site_recommendations = self._get_site_type_recommendations(site_type, geo16_details)
 
         # Aggregate SWOT from analyses
-        all_strengths = list(set(s for a in analyses for s in a.strengths))
-        all_weaknesses = list(set(w for a in analyses for w in a.weaknesses))
+        all_strengths = self._dedupe_preserve_order(
+            s for a in analyses for s in a.strengths
+        )
+        all_weaknesses = self._dedupe_preserve_order(
+            w for a in analyses for w in a.weaknesses
+        )
 
         executive_summary = await self._generate_executive_summary(
             domain=domain,
@@ -517,20 +523,15 @@ class ReportGenerator:
         """Average GEO-16 pillar scores across pages."""
         from citedom.metrics import _pillar_values
 
-        all_pillars = [
-            "metadata_freshness", "semantic_html", "structured_data", "content_depth",
-            "citation_density", "statistical_evidence", "expertise_signals", "readability",
-            "topical_authority", "content_freshness", "multimedia_integration",
-            "internal_linking", "mobile_friendliness", "page_speed_signals",
-            "trustworthiness", "uniqueness"
-        ]
+        all_pillars = list(_pillar_values(analyses[0].geo16, include_missing=True).keys())
 
         result: dict[str, float] = {}
         for pillar in all_pillars:
-            values = []
+            values: list[float] = []
             for a in analyses:
                 pillar_values = _pillar_values(a.geo16)
-                values.append(pillar_values.get(pillar, 0.0))
+                if pillar in pillar_values:
+                    values.append(pillar_values[pillar])
             if values:
                 result[pillar] = round(sum(values) / len(values), 3)
 
@@ -541,6 +542,16 @@ class ReportGenerator:
         if not values:
             return 0.0
         return sum(values) / len(values)
+
+    @staticmethod
+    def _dedupe_preserve_order(values: list[str] | Any) -> list[str]:
+        seen: set[str] = set()
+        result: list[str] = []
+        for value in values:
+            if value not in seen:
+                seen.add(value)
+                result.append(value)
+        return result
 
     @staticmethod
     def _detect_site_type(analyses: list[ContentAnalysis]) -> str:
@@ -640,7 +651,9 @@ class ReportGenerator:
         recs: list[dict] = []
         for template in _RECOMMENDATION_MAP:
             metric = template["metric"]
-            current_score = scores.get(metric, 0.0)
+            if metric not in scores:
+                continue
+            current_score = scores[metric]
             if current_score < trigger:
                 recs.append(
                     {
@@ -668,47 +681,36 @@ class ReportGenerator:
     ) -> str:
         """Ask the LLM to write an executive summary using gpt-5.4 with reasoning.
 
-        Uses the Responses API with high reasoning effort for a thorough,
-        research-backed executive summary.
+        The OSS package keeps only one simple example prompt for optional summary generation.
         """
-        import json
+        if self._llm is None:
+            return (
+                f"Analysis of {domain} across {pages_analyzed} page(s) yielded an "
+                f"AI Visibility Score of {ai_visibility:.1f}/100. "
+                f"The strongest opportunities are reflected in the GEO-16 pillar breakdown."
+            )
 
         strengths_str = ", ".join(strengths) if strengths else "None identified"
         weaknesses_str = ", ".join(weaknesses) if weaknesses else "None identified"
-        geo16_json = json.dumps(geo16_details, indent=2)
 
         prompt = load_prompt(
-            "executive_summary.j2",
+            "example_summary.j2",
             domain=domain,
             ai_visibility=f"{ai_visibility:.1f}",
             pages_analyzed=pages_analyzed,
             strengths=strengths_str,
             weaknesses=weaknesses_str,
-            geo16_json=geo16_json,
             site_type=site_type,
         )
-        instructions = load_prompt("executive_summary_system.j2")
         try:
-            # Use the Responses API with reasoning (effort from config)
-            return await self._llm.think(
-                prompt,
-                instructions=instructions,
-            )
+            messages = [{"role": "user", "content": prompt}]
+            return await self._llm.chat(messages, temperature=0.4, max_tokens=256)
         except Exception:
-            # Fall back to chat completions if Responses API fails
-            logger.warning("Responses API failed for executive summary, falling back to chat")
-            try:
-                messages = [
-                    {"role": "system", "content": instructions},
-                    {"role": "user", "content": prompt},
-                ]
-                return await self._llm.chat(messages, temperature=0.4, max_tokens=512)
-            except Exception:
-                logger.exception("Failed to generate executive summary via LLM")
-                return (
-                    f"Analysis of {domain} across {pages_analyzed} page(s) yielded an "
-                    f"AI Visibility Score of {ai_visibility:.1f}/100."
-                )
+            logger.exception("Failed to generate example summary via LLM")
+            return (
+                f"Analysis of {domain} across {pages_analyzed} page(s) yielded an "
+                f"AI Visibility Score of {ai_visibility:.1f}/100."
+            )
 
 
 # ---------------------------------------------------------------------------

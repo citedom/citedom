@@ -15,6 +15,10 @@ uv run citedom quick https://steel.dev
 # Full site analysis (all discovered pages, parallel scraping)
 uv run citedom analyze https://steel.dev
 
+# Optional baseline LLM summary mode
+uv sync --extra llm
+uv run citedom quick --llm https://steel.dev
+
 # Cap to 10 pages, save report
 uv run citedom analyze https://steel.dev --pages 10 -o report.md
 ```
@@ -23,24 +27,26 @@ uv run citedom analyze https://steel.dev --pages 10 -o report.md
 
 - Python 3.12+
 - [Astral uv](https://docs.astral.sh/uv/)
-- `OPENAI_API_KEY` environment variable (uses gpt-5.4-mini for analysis, gpt-5.4 for report)
+- `OPENAI_API_KEY` only for optional `--llm` mode
 - `STEEL_API_KEY` environment variable + [Steel CLI](https://steel.dev) installed
 - `lxml` (installed automatically via `uv sync`)
 
 ## What it does
 
 ```
-URL → Steel scrape → GEO-16 evaluation → LLM analysis → Research-backed report
-         (parallel)    (16 pillars + domain     (uniqueness +      (gpt-5.4 reasoning)
-                        classification)        site detection)
+URL → Steel scrape → GEO-16 evaluation → Deterministic report
+         (parallel)    (16 pillars + domain
+                        classification)
+
+Optional `--llm` mode uses one example prompt to generate a short summary on top of the deterministic report.
 ```
 
 1. **Discovers** all pages via sitemap.xml (with sitemap index support) or homepage link crawling
 2. **Scrapes** pages in parallel (5 concurrent) using Steel CLI with proxy support
-3. **Evaluates** each page against the GEO-16 quality framework (16 pillar scores with LLM-enhanced metrics)
-4. **Classifies** external domains using LLM with JSON caching for smart citation authority scoring
+3. **Evaluates** each page against the GEO-16 quality framework
+4. **Classifies** external domains with cached authority weights and deterministic fallbacks
 5. **Detects** site type (blog, SaaS, agency, ecommerce) for context-aware recommendations
-6. **Generates** a prioritized report with an executive summary written by gpt-5.4 using the Responses API
+6. **Generates** a prioritized deterministic report
 7. **Persists** everything to a timestamped `runs/` directory (raw HTML, markdown, metadata JSON, per-page analysis, final report)
 
 ## Commands
@@ -56,7 +62,8 @@ uv run citedom analyze <url> [options]
 | `--pages`, `-p` | `0` (all) | Max pages to analyze. `0` = all discovered pages |
 | `--output`, `-o` | — | Additional path to save the markdown report |
 | `--stealth/--no-stealth` | `--stealth` | Use Steel residential proxy for scraping |
-| `--model`, `-m` | `gpt-5.4-mini` | OpenAI model for fast analysis tasks |
+| `--llm/--no-llm` | `--no-llm` | Enable optional baseline LLM summary mode |
+| `--model`, `-m` | `gpt-5.4-mini` | OpenAI model for `--llm` mode |
 | `--verbose`, `-v` | off | Enable debug logging |
 | `--config` | — | Path to custom `config.yaml` file |
 
@@ -191,13 +198,9 @@ citedom/
     ├── report.py                   # Report generation (terminal + markdown)
     ├── run_context.py              # Per-run persistence (timestamped runs/ dirs)
     ├── config.py                   # Pydantic config loader with singleton caching
-    └── prompts/                    # All LLM prompts as Jinja2 templates
+    └── prompts/                    # Prompt loader + one OSS example prompt
         ├── __init__.py             # load_prompt() template loader
-        ├── uniqueness_*.j2         # Content originality evaluation
-        ├── swot_*.j2               # Strengths/weaknesses/opportunities
-        ├── queries_*.j2            # Query suggestion
-        ├── competitor_*.j2         # Competitor analysis
-        ├── executive_*.j2          # Executive summary (gpt-5.4 reasoning)
+        ├── example_summary.j2      # Example summary prompt for --llm mode
         └── README.md               # Template documentation
 ```
 

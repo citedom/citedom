@@ -119,3 +119,7 @@ class TestGEO16Evaluation:
     def test_pillar_count_between_0_and_16(self):
         result = evaluate_geo16(SAMPLE_HTML_GOOD, "Steel content", "https://steel.dev")
         assert 0 <= result.pillar_count <= 16
+
+    def test_uniqueness_is_unset_in_heuristic_mode(self):
+        result = evaluate_geo16(SAMPLE_HTML_GOOD, "Steel content", "https://steel.dev")
+        assert result.uniqueness is None

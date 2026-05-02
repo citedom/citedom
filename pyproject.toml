@@ -4,7 +4,6 @@ version = "0.1.0"
 description = "Research-backed Generative Engine Optimization (GEO/AEO/C-SEO) analyzer and report generator"
 requires-python = ">=3.12"
 dependencies = [
-    "openai>=1.0.0",
     "rich>=13.0.0",
     "typer>=0.12.0",
     "pydantic>=2.0.0",
@@ -14,9 +13,12 @@ dependencies = [
     "httpx>=0.27.0",
     "lxml>=6.0.2",
     "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+llm = [
+    "openai>=1.0.0",
     "logfire>=4.29.0",
-    "fastapi>=0.115.0",
-    "uvicorn[standard]>=0.34.0",
 ]
 
 [project.scripts]
