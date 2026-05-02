@@ -1,0 +1,10 @@
+# Context
+
+## Background
+rest-api now installs citedom from a Git tag in Docker instead of an editable sibling path. That exposed that config.yaml was only available at the repo root and was missing from built package artifacts.
+
+## Why This Way
+The default config is bundled under src/citedom so wheel/Git installs can load defaults without relying on an external repo layout. The root config remains for local editing/reference.
+
+## Gotchas
+Keep src/citedom/config.yaml and the root config.yaml in sync until the repo adopts a single generated source for defaults.
