@@ -1,6 +1,6 @@
 [project]
 name = "citedom"
-version = "0.1.0"
+version = "0.1.1"
 description = "Research-backed Generative Engine Optimization (GEO/AEO/C-SEO) analyzer and report generator"
 requires-python = ">=3.12"
 dependencies = [

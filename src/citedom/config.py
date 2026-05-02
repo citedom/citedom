@@ -144,8 +144,8 @@ class Settings(BaseModel):
     report: ReportConfig = Field(default_factory=ReportConfig)
 
 
-# Config file at project root (committed to git)
-_CONFIG_PATH = Path(__file__).parent.parent.parent / "config.yaml"
+# Bundled default config inside the package for wheel/Git installs.
+_CONFIG_PATH = Path(__file__).with_name("config.yaml")
 _cached_config: Optional[Settings] = None
 
 
