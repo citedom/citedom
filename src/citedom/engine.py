@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from citedom.analyzer import ContentAnalysis, GEOAnalyzer
+from citedom.config import get_config
 from citedom.report import GEOReport, ReportGenerator
 from citedom.run_context import RunContext
 from citedom.scraper import ScrapeResult, discover_urls, scrape_url
@@ -63,11 +64,22 @@ class CitedomEngine:
                 metadata=_scrape_metadata(sr),
             )
 
+        # Run agent readiness checks (site-level, once)
+        agent_readiness = None
+        if get_config().agent_readiness.enabled:
+            try:
+                from citedom.agent_readiness import evaluate_agent_readiness
+                agent_readiness = await evaluate_agent_readiness(url)
+            except Exception:
+                logger.warning("Agent readiness evaluation failed", exc_info=True)
+
         analyzer = GEOAnalyzer(llm)
         analyses: list[ContentAnalysis] = []
-        for sr in scrape_results:
+        for i, sr in enumerate(scrape_results):
             scrape_dict = {"url": sr.url, "html": sr.html or ""}
             analysis = await analyzer.analyze_page(scrape_dict, sr.markdown or "")
+            if i == 0 and agent_readiness is not None:
+                analysis.agent_readiness = agent_readiness
             analyses.append(analysis)
             ctx.save_analysis(sr.url, analysis.model_dump())
 

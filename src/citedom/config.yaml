@@ -100,3 +100,9 @@ report:
   visibility_weights:
     content: 0.6
     geo16: 0.4
+
+agent_readiness:
+  enabled: true
+  http_timeout: 10
+  include_commerce: true
+  skip_checks: []

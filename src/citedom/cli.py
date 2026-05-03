@@ -42,7 +42,7 @@ def _print_banner() -> None:
         Panel(
             "[bold cyan]Citedom[/bold cyan]\n"
             "[dim]Research-backed AI Search Visibility Analyzer[/dim]\n"
-            "[dim]Default: heuristic GEO-16 analysis | Optional: --llm[/dim]\n"
+            "[dim]Default: heuristic GEO-16 + Agent Readiness analysis | Optional: --llm[/dim]\n"
             "[dim]Powered by arXiv:2311.09735 | arXiv:2509.10762 | arXiv:2511.04080[/dim]",
             border_style="cyan",
         )

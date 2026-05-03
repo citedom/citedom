@@ -42,6 +42,8 @@ class GEOReport(BaseModel):
     pages_analyzed: int = 0
     site_type: str = "unknown"
     site_type_recommendations: list[str] = Field(default_factory=list)
+    agent_readiness_score: float = Field(default=0.0, ge=0.0, le=1.0)
+    agent_readiness_details: dict[str, Any] = Field(default_factory=dict)
 
 
 # ---------------------------------------------------------------------------
@@ -182,6 +184,34 @@ _RECOMMENDATION_MAP: list[dict[str, Any]] = [
 ]
 
 
+def _serialize_agent_readiness(ar: Any) -> dict[str, Any]:
+    """Serialize an AgentReadinessScore into a report-friendly dict."""
+    dimensions: dict[str, Any] = {}
+    for dim_name in ("discoverability", "content", "bot_access", "api_auth_mcp"):
+        dim_checks = [c for c in ar.checks if c.dimension == dim_name]
+        score_attr = f"{dim_name}_score"
+        dimensions[dim_name] = {
+            "score": getattr(ar, score_attr, 0.0),
+            "checks": [
+                {"name": c.name, "status": c.status, "detail": c.detail}
+                for c in dim_checks
+            ],
+        }
+
+    commerce = [
+        {"name": c.name, "status": c.status, "detail": c.detail}
+        for c in ar.commerce_checks
+    ]
+
+    return {
+        "overall_score": ar.overall_score,
+        "checks_passed": ar.checks_passed,
+        "checks_total": ar.checks_total,
+        "dimensions": dimensions,
+        "commerce": commerce,
+    }
+
+
 class ReportGenerator:
     """Generates a GEOReport from a list of per-page ContentAnalysis results."""
 
@@ -251,6 +281,13 @@ class ReportGenerator:
             site_type=site_type,
         )
 
+        # Extract agent readiness from first analysis that has it
+        report_kwargs: dict[str, Any] = {}
+        ar = next((a.agent_readiness for a in analyses if a.agent_readiness is not None), None)
+        if ar:
+            report_kwargs["agent_readiness_score"] = ar.overall_score
+            report_kwargs["agent_readiness_details"] = _serialize_agent_readiness(ar)
+
         return GEOReport(
             url=url,
             domain=domain,
@@ -266,6 +303,7 @@ class ReportGenerator:
             pages_analyzed=len(analyses),
             site_type=site_type,
             site_type_recommendations=site_recommendations,
+            **report_kwargs,
         )
 
     # ------------------------------------------------------------------
@@ -310,6 +348,28 @@ class ReportGenerator:
             _a("|--------|-------|")
             for pillar, score in sorted(report.geo16_details.items()):
                 _a(f"| {pillar} | {score:.2f} |")
+            _a("")
+
+        # Agent Readiness Score
+        ar_details = report.agent_readiness_details
+        if ar_details:
+            _a("## Agent Readiness Score")
+            _a("")
+            _a(f"**Overall:** {ar_details['overall_score']:.2f} ({ar_details['checks_passed']}/{ar_details['checks_total']} checks passed)")
+            _a("")
+            _a("| Dimension | Score | Check | Status | Detail |")
+            _a("|-----------|-------|-------|--------|--------|")
+            for dim_name, dim_data in ar_details.get("dimensions", {}).items():
+                dim_label = dim_name.replace("_", " ").title()
+                for chk in dim_data.get("checks", []):
+                    status_label = chk["status"].upper()
+                    _a(f"| {dim_label} | {dim_data['score']:.2f} | {chk['name']} | {status_label} | {chk['detail']} |")
+            if ar_details.get("commerce"):
+                _a("")
+                _a("### Commerce Protocols (Informational)")
+                _a("")
+                for chk in ar_details["commerce"]:
+                    _a(f"- **{chk['name']}:** {chk['detail']}")
             _a("")
 
         # Strengths & Weaknesses
@@ -446,6 +506,57 @@ class ReportGenerator:
                 c = _score_color(score)
                 table.add_row(pillar, f"[{c}]{score:.2f}[/{c}]")
             console.print(table)
+
+        # Agent Readiness Score
+        ar_details = report.agent_readiness_details
+        if ar_details:
+            ar_score = ar_details["overall_score"]
+            ar_color = _score_color(ar_score)
+            console.print(
+                Panel(
+                    f"[bold {ar_color}]{ar_score:.2f}[/bold {ar_color}] "
+                    f"({ar_details['checks_passed']}/{ar_details['checks_total']} checks passed)",
+                    title="Agent Readiness Score",
+                    border_style=ar_color,
+                )
+            )
+
+            ar_table = Table(title="Agent Readiness Checks", show_lines=True)
+            ar_table.add_column("Dimension", style="bold")
+            ar_table.add_column("Score", justify="right")
+            ar_table.add_column("Check", style="bold")
+            ar_table.add_column("Status")
+            ar_table.add_column("Detail")
+
+            for dim_name, dim_data in ar_details.get("dimensions", {}).items():
+                dim_label = dim_name.replace("_", " ").title()
+                for chk in dim_data.get("checks", []):
+                    status = chk["status"]
+                    if status == "pass":
+                        status_str = "[green]PASS[/green]"
+                    elif status == "fail":
+                        status_str = "[red]FAIL[/red]"
+                    elif status == "skip":
+                        status_str = "[dim]SKIP[/dim]"
+                    else:
+                        status_str = "[blue]INFO[/blue]"
+                    ar_table.add_row(
+                        dim_label,
+                        f"[{_score_color(dim_data['score'])}]{dim_data['score']:.2f}[/{_score_color(dim_data['score'])}]",
+                        chk["name"],
+                        status_str,
+                        chk["detail"],
+                    )
+
+            console.print(ar_table)
+
+            if ar_details.get("commerce"):
+                comm_lines: list[str] = []
+                for chk in ar_details["commerce"]:
+                    comm_lines.append(f"[blue]INFO[/blue]  {chk['name']}: {chk['detail']}")
+                console.print(
+                    Panel("\n".join(comm_lines), title="Commerce Protocols", border_style="blue")
+                )
 
         # Site type specific recommendations
         if hasattr(report, 'site_type_recommendations') and report.site_type_recommendations:

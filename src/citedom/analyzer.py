@@ -3,12 +3,13 @@
 from __future__ import annotations
 
 import logging
-from typing import Protocol
+from typing import Any, Protocol
 from urllib.parse import urlparse
 
 from bs4 import BeautifulSoup
 from pydantic import BaseModel, Field
 
+from citedom.agent_readiness import AgentReadinessScore
 from citedom.domain_classifier import get_classifier
 from citedom.metrics import GEO16Score, evaluate_geo16
 from citedom.scraper import _extract_title
@@ -63,6 +64,10 @@ class ContentAnalysis(BaseModel):
     competitor_queries: list[str] = Field(
         default_factory=list,
         description="Queries this page is likely to surface for in generative search.",
+    )
+    agent_readiness: AgentReadinessScore | None = Field(
+        default=None,
+        description="Agent readiness evaluation (site-level, populated for first page only).",
     )
 
 

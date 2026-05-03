@@ -134,6 +134,15 @@ class ReportConfig(BaseModel):
     )
 
 
+class AgentReadinessConfig(BaseModel):
+    """Agent readiness evaluation settings."""
+
+    enabled: bool = True
+    http_timeout: int = 10
+    include_commerce: bool = True
+    skip_checks: list[str] = Field(default_factory=list)
+
+
 class Settings(BaseModel):
     """Root configuration model validated from config.yaml."""
 
@@ -142,6 +151,7 @@ class Settings(BaseModel):
     analysis: AnalysisConfig = Field(default_factory=AnalysisConfig)
     scraping: ScrapingConfig = Field(default_factory=ScrapingConfig)
     report: ReportConfig = Field(default_factory=ReportConfig)
+    agent_readiness: AgentReadinessConfig = Field(default_factory=AgentReadinessConfig)
 
 
 # Bundled default config inside the package for wheel/Git installs.
